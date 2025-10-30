@@ -201,13 +201,13 @@ class AgoyCLI:
         # Create language selection table
         table = Table(
             show_header=True,
-            box=box.ROUNDED,
+            box=box.SIMPLE,  # Changed from ROUNDED for better terminal compatibility
             padding=(0, 2),
             border_style="cyan",
         )
-        table.add_column("Option", style="cyan bold", justify="center", width=8)
-        table.add_column("Language", style="white bold", width=30)
-        table.add_column("Response Style", style="dim", width=25)
+        table.add_column("Option", style="cyan bold", justify="center")
+        table.add_column("Language", style="white bold")
+        table.add_column("Response Style", style="dim")
 
         for key, (_, name, ack) in self.LANGUAGE_OPTIONS.items():
             table.add_row(key, name, ack)
@@ -246,13 +246,13 @@ class AgoyCLI:
         # Create programming language selection table
         table = Table(
             show_header=True,
-            box=box.ROUNDED,
+            box=box.SIMPLE,  # Changed from ROUNDED for better terminal compatibility
             padding=(0, 2),
             border_style="cyan",
         )
-        table.add_column("Option", style="cyan bold", justify="center", width=8)
-        table.add_column("Language", style="white bold", width=20)
-        table.add_column("Best For", style="dim", width=35)
+        table.add_column("Option", style="cyan bold", justify="center")
+        table.add_column("Language", style="white bold")
+        table.add_column("Best For", style="dim")
 
         for key, (lang_name, use_case) in self.PROG_LANG_OPTIONS.items():
             table.add_row(key, lang_name.capitalize(), use_case)
