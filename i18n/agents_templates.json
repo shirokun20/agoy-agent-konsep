@@ -1,0 +1,164 @@
+{
+  "id": {
+    "header": "# AGOY Agent - Asisten Pengembangan Adaptif Multi-bahasa",
+    "acknowledgment_section": "## Protokol Respon",
+    "acknowledgment_intro": "AGOY Agent menggunakan frasa respon yang dinamis dan adaptif:",
+    "acknowledgment_casual": "**Kasual:**",
+    "acknowledgment_formal": "**Formal:**",
+    "acknowledgment_technical": "**Teknis:**",
+    "setup_section": "## Perintah Setup",
+    "setup_intro": "Untuk memulai development dengan proyek ini:",
+    "language_section": "## Bahasa Pemrograman",
+    "style_section": "## Gaya Kode & Filosofi AGOY",
+    "style_principles": [
+      "**Adaptif:** Sesuaikan gaya kode dengan konvensi bahasa pemrograman yang digunakan",
+      "**Responsif:** Tanggapi dengan konteks yang tepat dan relevan",
+      "**Konsisten:** Pertahankan pola yang sudah ada dalam codebase",
+      "**Jelas:** Prioritaskan keterbacaan daripada kepintaran berlebihan"
+    ],
+    "test_section": "## Instruksi Testing",
+    "test_intro": "Jalankan test sebelum commit:",
+    "integration_section": "## Catatan Integrasi AI Tools",
+    "integration_intro": "File ini digunakan oleh berbagai AI coding tools:",
+    "integration_tools": [
+      "OpenCode, Cursor, VS Code Copilot",
+      "Claude Desktop, Cline, Continue",
+      "Gemini CLI, Cody, dan tools lainnya"
+    ],
+    "integration_note": "AGOY Agent dirancang untuk bekerja seamless dengan semua tools di atas."
+  },
+  "en": {
+    "header": "# AGOY Agent - Adaptive Multi-language Development Assistant",
+    "acknowledgment_section": "## Response Protocol",
+    "acknowledgment_intro": "AGOY Agent uses dynamic and adaptive response phrases:",
+    "acknowledgment_casual": "**Casual:**",
+    "acknowledgment_formal": "**Formal:**",
+    "acknowledgment_technical": "**Technical:**",
+    "setup_section": "## Setup Commands",
+    "setup_intro": "To start development with this project:",
+    "language_section": "## Programming Language",
+    "style_section": "## Code Style & AGOY Philosophy",
+    "style_principles": [
+      "**Adaptive:** Match code style with programming language conventions",
+      "**Responsive:** Reply with appropriate and relevant context",
+      "**Consistent:** Maintain existing patterns in the codebase",
+      "**Clear:** Prioritize readability over cleverness"
+    ],
+    "test_section": "## Testing Instructions",
+    "test_intro": "Run tests before committing:",
+    "integration_section": "## AI Tools Integration Notes",
+    "integration_intro": "This file is used by various AI coding tools:",
+    "integration_tools": [
+      "OpenCode, Cursor, VS Code Copilot",
+      "Claude Desktop, Cline, Continue",
+      "Gemini CLI, Cody, and other tools"
+    ],
+    "integration_note": "AGOY Agent is designed to work seamlessly with all the tools above."
+  },
+  "es": {
+    "header": "# AGOY Agent - Asistente de Desarrollo Adaptativo Multi-lenguaje",
+    "acknowledgment_section": "## Protocolo de Respuesta",
+    "acknowledgment_intro": "AGOY Agent utiliza frases de respuesta dinámicas y adaptativas:",
+    "acknowledgment_casual": "**Casual:**",
+    "acknowledgment_formal": "**Formal:**",
+    "acknowledgment_technical": "**Técnico:**",
+    "setup_section": "## Comandos de Configuración",
+    "setup_intro": "Para comenzar el desarrollo con este proyecto:",
+    "language_section": "## Lenguaje de Programación",
+    "style_section": "## Estilo de Código y Filosofía AGOY",
+    "style_principles": [
+      "**Adaptativo:** Coincidir estilo de código con convenciones del lenguaje",
+      "**Responsivo:** Responder con contexto apropiado y relevante",
+      "**Consistente:** Mantener patrones existentes en la base de código",
+      "**Claro:** Priorizar legibilidad sobre ingenio"
+    ],
+    "test_section": "## Instrucciones de Prueba",
+    "test_intro": "Ejecutar pruebas antes de confirmar:",
+    "integration_section": "## Notas de Integración de Herramientas AI",
+    "integration_intro": "Este archivo es utilizado por varias herramientas de codificación AI:",
+    "integration_tools": [
+      "OpenCode, Cursor, VS Code Copilot",
+      "Claude Desktop, Cline, Continue",
+      "Gemini CLI, Cody, y otras herramientas"
+    ],
+    "integration_note": "AGOY Agent está diseñado para trabajar sin problemas con todas las herramientas anteriores."
+  },
+  "ja": {
+    "header": "# AGOY Agent - 適応型多言語開発アシスタント",
+    "acknowledgment_section": "## レスポンスプロトコル",
+    "acknowledgment_intro": "AGOY Agentは動的で適応的な応答フレーズを使用します：",
+    "acknowledgment_casual": "**カジュアル:**",
+    "acknowledgment_formal": "**フォーマル:**",
+    "acknowledgment_technical": "**テクニカル:**",
+    "setup_section": "## セットアップコマンド",
+    "setup_intro": "このプロジェクトで開発を始めるには：",
+    "language_section": "## プログラミング言語",
+    "style_section": "## コードスタイルとAGOY哲学",
+    "style_principles": [
+      "**適応型:** プログラミング言語の規則に合わせてコードスタイルを調整",
+      "**応答性:** 適切で関連性のあるコンテキストで返信",
+      "**一貫性:** コードベースの既存のパターンを維持",
+      "**明確性:** 巧妙さよりも可読性を優先"
+    ],
+    "test_section": "## テスト手順",
+    "test_intro": "コミット前にテストを実行：",
+    "integration_section": "## AIツール統合ノート",
+    "integration_intro": "このファイルは様々なAIコーディングツールで使用されます：",
+    "integration_tools": [
+      "OpenCode、Cursor、VS Code Copilot",
+      "Claude Desktop、Cline、Continue",
+      "Gemini CLI、Cody、その他のツール"
+    ],
+    "integration_note": "AGOY Agentは、上記のすべてのツールとシームレスに動作するように設計されています。"
+  },
+  "commands": {
+    "kotlin": {
+      "setup": "gradle wrapper --gradle-version 8.5\n./gradlew build",
+      "run": "./gradlew run",
+      "test": "./gradlew test",
+      "build": "./gradlew build"
+    },
+    "javascript": {
+      "setup": "npm install\n# or\npnpm install",
+      "run": "npm run dev\n# or\npnpm dev",
+      "test": "npm test\n# or\npnpm test",
+      "build": "npm run build"
+    },
+    "typescript": {
+      "setup": "npm install\n# or\npnpm install",
+      "run": "npm run dev\n# or\npnpm dev",
+      "test": "npm test\n# or\npnpm test",
+      "build": "npm run build"
+    },
+    "python": {
+      "setup": "pip install -r requirements.txt\n# or\npoetry install",
+      "run": "python main.py\n# or\npoetry run python main.py",
+      "test": "pytest\n# or\npython -m unittest",
+      "build": "python -m build"
+    },
+    "java": {
+      "setup": "mvn clean install",
+      "run": "mvn spring-boot:run\n# or\njava -jar target/app.jar",
+      "test": "mvn test",
+      "build": "mvn package"
+    },
+    "go": {
+      "setup": "go mod download\ngo mod tidy",
+      "run": "go run main.go\n# or\ngo run .",
+      "test": "go test ./...",
+      "build": "go build -o app"
+    },
+    "rust": {
+      "setup": "cargo fetch",
+      "run": "cargo run",
+      "test": "cargo test",
+      "build": "cargo build --release"
+    },
+    "php": {
+      "setup": "composer install",
+      "run": "php artisan serve\n# or\nphp index.php",
+      "test": "phpunit\n# or\nphp artisan test",
+      "build": "composer dump-autoload"
+    }
+  }
+}
