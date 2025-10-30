@@ -1,6 +1,6 @@
 # 🤖 Agoy Agent - Universal Multi-Language AI Analysis Assistant
 
-**Version:** 2.2.0 🎉  
+**Version:** 2.3.0 🎉  
 **Created:** October 30, 2025  
 **Updated:** October 30, 2025  
 **Status:** Production Ready
@@ -16,7 +16,14 @@ Agoy Agent adalah **AI assistant multi-language yang fokus pada analisis mendala
 - **Architecture Analysis** - System design, scalability, tech debt
 - **Spec-Driven Development** - Create, validate, maintain specifications
 
-**🆕 What's New in v2.2.0:**
+**🆕 What's New in v2.3.0:**
+- ✅ **Universal AGENTS.md** - ONE FILE for ALL AI tools! (No more opencode.json, .cursorrules, etc.)
+- ✅ **Executable Commands** - AGENTS.md includes ready-to-use commands for AI tools
+- ✅ **Modern CLI UI** - Beautiful interface with colors, panels, progress bars (Rich library)
+- ✅ **Smart Filtering** - Only copies selected programming languages and i18n files
+- ✅ **Simplified Architecture** - AGENTS.md + agoy-agent/ bundle only
+
+**🆕 What's New in v2.2.0 (previous):**
 - ✅ **AGENTS.md Generation** - Industry-standard file for AI tools (20k+ projects use it!)
 - ✅ **Simplified OpenCode Config** - Removed unnecessary model/provider fields, focus on documentation
 - ✅ **Localized Commands** - Setup/run/test commands per programming language in AGENTS.md
@@ -41,38 +48,42 @@ Agoy Agent adalah **AI assistant multi-language yang fokus pada analisis mendala
 
 ---
 
-## 🚀 Quick Start (v2.2.0)
+## 🚀 Quick Start (v2.3.0)
 
-### 1. Setup with CLI (2 minutes) 🆕
+### 1. Setup with Modern CLI (1 minute) 🆕
 
-**Easiest way - use our CLI tool!**
+**Beautiful interactive CLI with colors & progress bars!**
 
 ```bash
 # Navigate to project
 cd agoy-agent-konsep
 
-# Run CLI tool (interactive mode)
+# Run modern CLI (interactive mode)
 python3 agoy-cli.py
 
 # OR non-interactive:
-python3 agoy-cli.py --output-lang id --pl kotlin,python --tools opencode --target ./my-project
+python3 agoy-cli.py --output-lang id --pl kotlin,python --target ./my-project
 
-# Follow the interactive prompts:
-# 1️⃣ Select output language (Indonesian, English, Spanish, Japanese)
-# 2️⃣ Select programming languages (Kotlin, JavaScript, TypeScript, Python, Java, Go, etc.)
-# 3️⃣ Select AI tools (Gemini CLI, GitHub Copilot, Cursor, Claude, OpenCode, etc.)
-# 4️⃣ Confirm and generate!
+# Follow the beautiful prompts:
+# 1️⃣ 🇮🇩 Select output language (Indonesian, English, Spanish, Japanese)
+# 2️⃣ 💻 Select programming languages (Kotlin, JavaScript, TypeScript, Python, Java, Go, etc.)
+# 3️⃣ 📝 Confirm and generate!
 
 # CLI will generate:
-# ✨ AGENTS.md - Industry-standard AI agent instructions
-# - Integration files for selected AI tools (opencode.json, .cursorrules, etc.)
-# - agoy-agent/ documentation bundle
-# - README with usage instructions
+# ✨ AGENTS.md - Universal config for ALL AI tools
+# 📁 agoy-agent/ - Localized documentation bundle
+#    • Only selected programming languages
+#    • Only selected output language
+#    • Filtered & optimized
 ```
 
-**Result:** Ready-to-use integration files in seconds! 🎉
+**Result:** ONE universal `AGENTS.md` file that works with ALL AI tools! 🎉
 
-**New in v2.2.0:** `AGENTS.md` is now the centerpiece - works with 20k+ projects and all major AI coding tools!
+**New in v2.3.0:** 
+- ✅ No more tool-specific configs (opencode.json, .cursorrules removed)
+- ✅ AGENTS.md with executable commands
+- ✅ Modern CLI UI with Rich library
+- ✅ Works automatically with OpenCode, Cursor, Copilot, Claude, Gemini CLI, and 20k+ other projects!
 
 ---
 

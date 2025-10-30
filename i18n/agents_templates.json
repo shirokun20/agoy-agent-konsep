@@ -18,6 +18,47 @@
     ],
     "test_section": "## Instruksi Testing",
     "test_intro": "Jalankan test sebelum commit:",
+    "commands_section": "## Perintah yang Tersedia",
+    "commands_intro": "Gunakan perintah berikut untuk berinteraksi dengan AGOY Agent:",
+    "commands": {
+      "analysis_title": "### Perintah Analisis",
+      "analysis_items": [
+        {
+          "cmd": "/agoy.analisis.code --files=\"src/**\" --depth=deep",
+          "desc": "Analisis mendalam kualitas kode, patterns, dan best practices"
+        },
+        {
+          "cmd": "/agoy.analisis.architecture --scope=full",
+          "desc": "Analisis arsitektur sistem lengkap dengan rekomendasi improvement"
+        },
+        {
+          "cmd": "/agoy.analisis.data --files=\"data/**\"",
+          "desc": "Analisis struktur data dan relationships"
+        }
+      ],
+      "spec_title": "### Perintah Spesifikasi",
+      "spec_items": [
+        {
+          "cmd": "/agoy.spec.create --type=feature --name=\"user-auth\"",
+          "desc": "Buat spesifikasi fitur baru"
+        },
+        {
+          "cmd": "/agoy.spec.validate --spec=\"specs/feature.md\"",
+          "desc": "Validasi kelengkapan spesifikasi"
+        }
+      ],
+      "generate_title": "### Perintah Generate",
+      "generate_items": [
+        {
+          "cmd": "/agoy.generate.docs --files=\"src/**\"",
+          "desc": "Generate dokumentasi dari kode"
+        },
+        {
+          "cmd": "/agoy.generate.tests --files=\"src/components/**\"",
+          "desc": "Generate unit tests"
+        }
+      ]
+    },
     "integration_section": "## Catatan Integrasi AI Tools",
     "integration_intro": "File ini digunakan oleh berbagai AI coding tools:",
     "integration_tools": [
@@ -46,6 +87,47 @@
     ],
     "test_section": "## Testing Instructions",
     "test_intro": "Run tests before committing:",
+    "commands_section": "## Available Commands",
+    "commands_intro": "Use these commands to interact with AGOY Agent:",
+    "commands": {
+      "analysis_title": "### Analysis Commands",
+      "analysis_items": [
+        {
+          "cmd": "/agoy.analisis.code --files=\"src/**\" --depth=deep",
+          "desc": "Deep code quality analysis, patterns, and best practices"
+        },
+        {
+          "cmd": "/agoy.analisis.architecture --scope=full",
+          "desc": "Complete system architecture analysis with improvement recommendations"
+        },
+        {
+          "cmd": "/agoy.analisis.data --files=\"data/**\"",
+          "desc": "Data structure and relationships analysis"
+        }
+      ],
+      "spec_title": "### Specification Commands",
+      "spec_items": [
+        {
+          "cmd": "/agoy.spec.create --type=feature --name=\"user-auth\"",
+          "desc": "Create new feature specification"
+        },
+        {
+          "cmd": "/agoy.spec.validate --spec=\"specs/feature.md\"",
+          "desc": "Validate specification completeness"
+        }
+      ],
+      "generate_title": "### Generation Commands",
+      "generate_items": [
+        {
+          "cmd": "/agoy.generate.docs --files=\"src/**\"",
+          "desc": "Generate documentation from code"
+        },
+        {
+          "cmd": "/agoy.generate.tests --files=\"src/components/**\"",
+          "desc": "Generate unit tests"
+        }
+      ]
+    },
     "integration_section": "## AI Tools Integration Notes",
     "integration_intro": "This file is used by various AI coding tools:",
     "integration_tools": [
@@ -74,6 +156,47 @@
     ],
     "test_section": "## Instrucciones de Prueba",
     "test_intro": "Ejecutar pruebas antes de confirmar:",
+    "commands_section": "## Comandos Disponibles",
+    "commands_intro": "Usa estos comandos para interactuar con AGOY Agent:",
+    "commands": {
+      "analysis_title": "### Comandos de Análisis",
+      "analysis_items": [
+        {
+          "cmd": "/agoy.analisis.code --files=\"src/**\" --depth=deep",
+          "desc": "Análisis profundo de calidad de código, patrones y best practices"
+        },
+        {
+          "cmd": "/agoy.analisis.architecture --scope=full",
+          "desc": "Análisis completo de arquitectura del sistema con recomendaciones de mejora"
+        },
+        {
+          "cmd": "/agoy.analisis.data --files=\"data/**\"",
+          "desc": "Análisis de estructura de datos y relaciones"
+        }
+      ],
+      "spec_title": "### Comandos de Especificación",
+      "spec_items": [
+        {
+          "cmd": "/agoy.spec.create --type=feature --name=\"user-auth\"",
+          "desc": "Crear nueva especificación de funcionalidad"
+        },
+        {
+          "cmd": "/agoy.spec.validate --spec=\"specs/feature.md\"",
+          "desc": "Validar completitud de especificación"
+        }
+      ],
+      "generate_title": "### Comandos de Generación",
+      "generate_items": [
+        {
+          "cmd": "/agoy.generate.docs --files=\"src/**\"",
+          "desc": "Generar documentación desde código"
+        },
+        {
+          "cmd": "/agoy.generate.tests --files=\"src/components/**\"",
+          "desc": "Generar unit tests"
+        }
+      ]
+    },
     "integration_section": "## Notas de Integración de Herramientas AI",
     "integration_intro": "Este archivo es utilizado por varias herramientas de codificación AI:",
     "integration_tools": [
@@ -102,6 +225,47 @@
     ],
     "test_section": "## テスト手順",
     "test_intro": "コミット前にテストを実行：",
+    "commands_section": "## 利用可能なコマンド",
+    "commands_intro": "AGOY Agentと対話するためにこれらのコマンドを使用します：",
+    "commands": {
+      "analysis_title": "### 分析コマンド",
+      "analysis_items": [
+        {
+          "cmd": "/agoy.analisis.code --files=\"src/**\" --depth=deep",
+          "desc": "コード品質、パターン、ベストプラクティスの深い分析"
+        },
+        {
+          "cmd": "/agoy.analisis.architecture --scope=full",
+          "desc": "改善推奨事項を含む完全なシステムアーキテクチャ分析"
+        },
+        {
+          "cmd": "/agoy.analisis.data --files=\"data/**\"",
+          "desc": "データ構造と関係性の分析"
+        }
+      ],
+      "spec_title": "### 仕様コマンド",
+      "spec_items": [
+        {
+          "cmd": "/agoy.spec.create --type=feature --name=\"user-auth\"",
+          "desc": "新しい機能仕様を作成"
+        },
+        {
+          "cmd": "/agoy.spec.validate --spec=\"specs/feature.md\"",
+          "desc": "仕様の完全性を検証"
+        }
+      ],
+      "generate_title": "### 生成コマンド",
+      "generate_items": [
+        {
+          "cmd": "/agoy.generate.docs --files=\"src/**\"",
+          "desc": "コードからドキュメントを生成"
+        },
+        {
+          "cmd": "/agoy.generate.tests --files=\"src/components/**\"",
+          "desc": "ユニットテストを生成"
+        }
+      ]
+    },
     "integration_section": "## AIツール統合ノート",
     "integration_intro": "このファイルは様々なAIコーディングツールで使用されます：",
     "integration_tools": [

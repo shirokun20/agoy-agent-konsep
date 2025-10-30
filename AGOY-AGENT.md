@@ -1,17 +1,24 @@
 # 🤖 AGOY AGENT - Universal AI Analysis Assistant
 
-**Version:** 2.2.0  
+**Version:** 2.3.0  
 **Created:** October 30, 2025  
 **Updated:** October 30, 2025  
 **Purpose:** Advanced multi-language analysis agent untuk code, data, documents, dan spec-driven development
 
+> **🆕 What's New in v2.3.0?**
+> - ✅ **Universal AGENTS.md** - ONE FILE for ALL AI tools (removed all tool-specific configs)
+> - ✅ **Executable Commands** - AGENTS.md includes ready-to-use `/agoy.*` commands
+> - ✅ **Modern CLI UI** - Beautiful terminal interface with Rich library (colors, panels, progress)
+> - ✅ **Smart Filtering** - Only copies selected languages & i18n (optimized bundle size)
+> - ✅ **Simplified Architecture** - No more opencode.json, .cursorrules, etc. Just AGENTS.md!
+> - See updated CLI with `python3 agoy-cli.py`
+>
 > **🆕 What's New in v2.2.0?**
 > - ✅ **AGENTS.md Generation** - Industry-standard file auto-generated with localized content
 > - ✅ **Simplified OpenCode Config** - Removed unnecessary `model`/`provider` fields
 > - ✅ **Documentation-Centric Approach** - Focus on AGENTS.md (used by 20k+ projects)
 > - ✅ **Localized Commands** - Setup/run/test commands per programming language
 > - ✅ **Multi-language AGENTS.md** - Indonesian, English, Spanish, Japanese variants
-> - See [integrations/opencode/OPENCODE-INTEGRATION.md](./integrations/opencode/OPENCODE-INTEGRATION.md) for details
 >
 > **🆕 What's New in v2.1.0?**
 > - ✅ Auto documentation bundle copying via CLI

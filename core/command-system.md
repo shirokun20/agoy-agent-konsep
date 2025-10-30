@@ -1,7 +1,9 @@
 # 🎯 AGOY Command System
 
-**Version:** 2.0.0  
-**Purpose:** Language-agnostic command structure untuk universal AI assistant
+**Version:** 2.3.0  
+**Purpose:** Language-agnostic command structure for universal AI assistant
+
+> **📌 Design Note:** This documentation includes examples from multiple programming languages to demonstrate command versatility across different tech stacks. When generating user bundles, only selected language adapters are customized for specific projects.
 
 ---
 
@@ -13,500 +15,355 @@
 ```
 
 **Components:**
-- `agoy`: Command prefix (identifier)
-- `category`: Command category (analisis, ask, spec, etc.)
-- `action`: Specific action within category
-- `parameters`: Optional flags dan values
+- `agoy` - Command prefix (namespace identifier)
+- `category` - Command group (analisis, ask, spec, generate, refactor)
+- `action` - Specific operation within category
+- `parameters` - Optional flags with values
+
+**Example:**
+```bash
+/agoy.analisis.code --files="src/**/*.py" --depth=deep
+```
 
 ---
 
 ## 🗂️ Command Categories
 
-### 1. **analisis** (Analysis)
-Deep analysis commands untuk berbagai aspect
+### 1. **analisis** - Code & Architecture Analysis
+Deep technical analysis commands for various aspects.
 
-**Available Actions:**
-- `code` - Code quality analysis
-- `data` - Data structure analysis  
-- `architecture` - System architecture analysis
-- `performance` - Performance bottleneck analysis
-- `security` - Security audit analysis
-- `dependency` - Dependency analysis
+**Actions:**
+- `code` - Code quality analysis with best practices validation
+- `architecture` - System architecture review and patterns
+- `data` - Database/data structure analysis
+- `performance` - Performance bottleneck identification
+- `security` - Security vulnerability audit
+- `dependency` - Dependency tree and outdated package analysis
 
-### 2. **ask** (Questions)
-Interactive commands untuk clarification dan recommendations
+**Quick Examples:**
+```bash
+/agoy.analisis.code --files="src/**" --focus=quality,security
+/agoy.analisis.architecture --scope=full --visualize=yes
+```
 
-**Available Actions:**
-- `clarify` - Clarify requirements
-- `recommendation` - Get options dengan pros/cons
-- `expertise` - Ask about best practices
-- `impact` - Analyze change impact
+---
 
-### 3. **spec** (Specification)
-Spec-driven development commands
+### 2. **ask** - Interactive Questions & Recommendations
+Query commands for clarifications and recommendations.
 
-**Available Actions:**
-- `create` - Create new specification
-- `validate` - Validate implementation vs spec
-- `update` - Update existing spec
-- `review` - Review spec quality
+**Actions:**
+- `clarify` - Clarify ambiguous requirements
+- `recommendation` - Get multiple options with pros/cons analysis
+- `expertise` - Ask about best practices and patterns
+- `impact` - Analyze change impact before implementation
 
-### 4. **report** (Reporting)
-Generate various reports
+**Quick Examples:**
+```bash
+/agoy.ask.recommendation --context="state management for React app"
+/agoy.ask.impact --change="migrate from REST to GraphQL"
+```
 
-**Available Actions:**
-- `generate` - Generate comprehensive report
-- `status` - Project status report
-- `summary` - Executive summary
+---
 
-### 5. **plan** (Planning)
-Implementation planning commands
+### 3. **spec** - Specification Management
+Spec-driven development commands.
 
-**Available Actions:**
-- `create` - Create implementation plan
-- `estimate` - Estimate effort
-- `breakdown` - Break down tasks
+**Actions:**
+- `create` - Generate new feature specification
+- `validate` - Validate implementation against spec
+- `update` - Update existing specification
+- `review` - Review spec completeness and quality
 
-### 6. **refactor** (Refactoring)
-Code improvement commands
+**Quick Examples:**
+```bash
+/agoy.spec.create --feature="User Authentication" --type=api
+/agoy.spec.validate --spec-file="specs/auth.md" --impl-files="src/auth/**"
+```
 
-**Available Actions:**
+---
+
+### 4. **generate** - Code Generation
+Generate boilerplate, tests, and documentation.
+
+**Actions:**
+- `component` - Generate UI component with tests
+- `api` - Generate API endpoints with validation
+- `test` - Generate test cases from implementation
+- `docs` - Generate documentation from code
+
+**Quick Examples:**
+```bash
+/agoy.generate.component --name="ProductCard" --type=react
+/agoy.generate.test --files="src/utils/*.ts" --coverage=unit
+```
+
+---
+
+### 5. **refactor** - Code Improvement
+Identify and suggest refactoring opportunities.
+
+**Actions:**
 - `suggest` - Suggest refactoring opportunities
 - `analyze` - Analyze technical debt
-- `prioritize` - Prioritize refactoring tasks
+- `prioritize` - Prioritize refactoring tasks by impact
+
+**Quick Examples:**
+```bash
+/agoy.refactor.suggest --files="src/legacy/**" --strategy=incremental
+/agoy.refactor.analyze --debt-threshold=medium
+```
 
 ---
 
-## 🔧 Parameter System
+## 🔧 Standard Parameters
 
-### Standard Parameters
+All commands support these universal parameters:
 
-All commands support these standard parameters:
+### `--lang` or `--language`
+Specify programming language (auto-detected if omitted).
 
-#### `--lang` or `--language`
-Specify programming language (auto-detected if not provided)
-```
-/agoy.analisis.code --lang=kotlin
-/agoy.analisis.code --lang=javascript
+```bash
 /agoy.analisis.code --lang=python
+/agoy.analisis.code --lang=kotlin
 ```
 
-**Supported:** kotlin, javascript, typescript, python, java, go, rust, php, ruby, swift, c, cpp, csharp
+**Supported:** kotlin, javascript, typescript, python, java, go, rust, php, ruby, swift, dart, c, cpp, csharp
 
 ---
 
-#### `--files`
-Target files atau patterns
-```
-/agoy.analisis.code --files="src/**/*.kt"
-/agoy.analisis.code --files="app.py,utils.py"
-/agoy.analisis.code --files="src/main/**"
-```
+### `--files`
+Target files or glob patterns.
 
-**Formats:**
-- Comma-separated list
-- Glob patterns
-- Directory paths
-
----
-
-#### `--depth`
-Analysis depth level
-```
-/agoy.analisis.code --depth=quick
-/agoy.analisis.code --depth=standard
-/agoy.analisis.code --depth=deep
-```
-
-**Levels:**
-- `quick`: Fast overview (2-3 min)
-- `standard`: Balanced analysis (5-10 min)
-- `deep`: Comprehensive analysis (15-30 min)
-
----
-
-#### `--focus`
-Focus areas (comma-separated)
-```
-/agoy.analisis.code --focus=quality
-/agoy.analisis.code --focus=security,performance
-/agoy.analisis.code --focus=maintainability,scalability
-```
-
-**Areas:**
-- `quality`: Code quality dan best practices
-- `security`: Security vulnerabilities
-- `performance`: Performance issues
-- `maintainability`: Maintenance concerns
-- `scalability`: Scalability issues
-- `testability`: Testing concerns
-
----
-
-#### `--format`
-Output format
-```
-/agoy.analisis.code --format=markdown
-/agoy.analisis.code --format=json
-/agoy.analisis.code --format=html
-```
-
-**Formats:**
-- `markdown`: Markdown report (default)
-- `json`: JSON structured data
-- `html`: HTML report
-
----
-
-#### `--ui-lang` or `--output-lang`
-Output language untuk report
-```
-/agoy.analisis.code --ui-lang=id
-/agoy.analisis.code --ui-lang=en
-/agoy.analisis.code --ui-lang=es
-```
-
-**Supported:** id (Indonesian), en (English), es (Spanish), ja (Japanese)
-
----
-
-### Command-Specific Parameters
-
-#### Analysis Commands
-
-**`/agoy.analisis.code`**
-```
---files: Target files
---depth: Analysis depth
---focus: Focus areas
---lang: Programming language
---rules: Custom rules file
---ignore: Patterns to ignore
-```
-
-**`/agoy.analisis.architecture`**
-```
---scope: full | module | layer
---target: Target module/package
---visualize: yes | no (generate diagrams)
---depth: quick | standard | deep
-```
-
-**`/agoy.analisis.performance`**
-```
---scope: full | critical-paths | hotspots
---benchmark: Benchmark file
---threshold: Performance threshold
-```
-
-**`/agoy.analisis.security`**
-```
---severity: low | medium | high | critical
---owasp: OWASP Top 10 check
---cve: CVE database check
-```
-
----
-
-#### Ask Commands
-
-**`/agoy.ask.recommendation`**
-```
---context: Context description
---options-count: Number of options (default: 3)
---criteria: Decision criteria
---constraints: Constraints to consider
-```
-
-**`/agoy.ask.impact`**
-```
---change: Change description
---scope: Impact scope
---risk-level: Risk assessment level
-```
-
----
-
-#### Spec Commands
-
-**`/agoy.spec.create`**
-```
---feature: Feature name
---type: ui | api | data | full
---detail-level: brief | standard | comprehensive
---template: Custom template file
-```
-
-**`/agoy.spec.validate`**
-```
---spec-file: Spec file path
---impl-files: Implementation files
---strict: yes | no (strict validation)
---report: Validation report output
-```
-
----
-
-## 🎨 Command Examples
-
-### Example 1: Quick Code Review
 ```bash
-/agoy.analisis.code \
-  --files="src/auth/**/*.ts" \
-  --depth=quick \
-  --focus=security \
-  --ui-lang=id
-```
+# Single pattern
+/agoy.analisis.code --files="src/**/*.py"
 
-**Output:** Quick security-focused review dalam Bahasa Indonesia
+# Multiple patterns
+/agoy.analisis.code --files="src/**/*.{ts,tsx}"
+
+# Specific files
+/agoy.analisis.code --files="app.py,utils.py,models.py"
+```
 
 ---
 
-### Example 2: Deep Architecture Analysis
-```bash
-/agoy.analisis.architecture \
-  --scope=full \
-  --visualize=yes \
-  --depth=deep \
-  --lang=python
-```
+### `--depth`
+Analysis depth level.
 
-**Output:** Comprehensive architecture analysis dengan diagrams
+```bash
+--depth=quick     # Fast overview (2-5 min)
+--depth=standard  # Balanced analysis (5-15 min) [default]
+--depth=deep      # Comprehensive analysis (15-30 min)
+```
 
 ---
 
-### Example 3: Get Recommendations
+### `--focus`
+Focus areas (comma-separated).
+
 ```bash
-/agoy.ask.recommendation \
-  --context="State management untuk aplikasi e-commerce" \
-  --options-count=4 \
-  --criteria="Scalability, maintainability" \
-  --ui-lang=id
+--focus=quality              # Code quality only
+--focus=security,performance # Multiple areas
 ```
 
-**Output:** 4 options dengan detailed pros/cons dalam Bahasa Indonesia
+**Available:** quality, security, performance, maintainability, scalability, testability
 
 ---
 
-### Example 4: Create Feature Spec
-```bash
-/agoy.spec.create \
-  --feature="User Authentication" \
-  --type=full \
-  --detail-level=comprehensive \
-  --lang=kotlin
-```
+### `--format`
+Output format.
 
-**Output:** Complete spec untuk authentication feature
+```bash
+--format=markdown  # Markdown report [default]
+--format=json      # JSON structured data
+--format=html      # HTML report
+```
 
 ---
 
-### Example 5: Validate Implementation
-```bash
-/agoy.spec.validate \
-  --spec-file="specs/authentication.md" \
-  --impl-files="src/auth/**/*.go" \
-  --strict=yes \
-  --lang=go
-```
+### `--ui-lang` or `--output-lang`
+Response language for reports.
 
-**Output:** Validation report dengan compliance score
+```bash
+--ui-lang=id  # Bahasa Indonesia
+--ui-lang=en  # English [default]
+--ui-lang=es  # Español
+--ui-lang=ja  # 日本語
+```
 
 ---
 
-## 🔀 Command Chaining
+## 🎯 Command-Specific Parameters
 
-Commands bisa di-chain untuk complex workflows:
+### Analysis Commands
 
-### Workflow 1: Complete Code Review
+#### `/agoy.analisis.code`
 ```bash
-# Step 1: Quick overview
+--files          # Target files (required)
+--depth          # Analysis depth
+--focus          # Focus areas
+--lang           # Programming language
+--rules          # Custom rules file path
+--ignore         # Patterns to ignore
+--threshold      # Quality threshold (1-10)
+```
+
+#### `/agoy.analisis.architecture`
+```bash
+--scope          # full | module | layer
+--target         # Target module/package
+--visualize      # yes | no (generate diagrams)
+--depth          # quick | standard | deep
+```
+
+#### `/agoy.analisis.security`
+```bash
+--severity       # low | medium | high | critical
+--owasp          # yes | no (OWASP Top 10 check)
+--cve            # yes | no (CVE database check)
+```
+
+---
+
+### Ask Commands
+
+#### `/agoy.ask.recommendation`
+```bash
+--context        # Context description (required)
+--options-count  # Number of options (default: 3)
+--criteria       # Decision criteria
+```
+
+#### `/agoy.ask.impact`
+```bash
+--change         # Change description (required)
+--scope          # Impact scope (code | data | api | all)
+--risk-level     # low | medium | high
+```
+
+---
+
+### Spec Commands
+
+#### `/agoy.spec.create`
+```bash
+--feature        # Feature name (required)
+--type           # ui | api | data | full
+--detail-level   # brief | standard | comprehensive
+```
+
+#### `/agoy.spec.validate`
+```bash
+--spec-file      # Spec file path (required)
+--impl-files     # Implementation files (required)
+--strict         # yes | no (strict validation)
+```
+
+---
+
+## 💡 Practical Examples
+
+### Example 1: Comprehensive Code Review
+```bash
+# Quick scan
 /agoy.analisis.code --files="src/**" --depth=quick
 
-# Step 2: Deep dive on issues
-/agoy.analisis.code --files="[problem-files]" --depth=deep
-
-# Step 3: Get refactoring suggestions
-/agoy.refactor.suggest --files="[problem-files]"
-
-# Step 4: Create improvement plan
-/agoy.plan.create --based-on="analysis-results"
+# Deep dive on security
+/agoy.analisis.security --files="src/auth/**" --severity=medium --owasp=yes
 ```
 
 ---
 
-### Workflow 2: Spec-Driven Feature Development
+### Example 2: Feature Development Workflow
 ```bash
-# Step 1: Create spec
+# Create spec
 /agoy.spec.create --feature="Payment Gateway" --type=full
 
-# Step 2: During development - validate incrementally
-/agoy.spec.validate --spec-file="specs/payment.md" --impl-files="src/payment/**"
+# Get recommendations
+/agoy.ask.recommendation --context="Payment gateway for e-commerce"
 
-# Step 3: Final validation
-/agoy.spec.validate --spec-file="specs/payment.md" --strict=yes
+# Validate implementation
+/agoy.spec.validate --spec-file="specs/payment.md" --impl-files="src/payment/**"
 ```
 
 ---
 
-### Workflow 3: Architecture Improvement
-```bash
-# Step 1: Analyze current architecture
-/agoy.analisis.architecture --scope=full --visualize=yes
+## 🎨 Best Practices
 
-# Step 2: Identify issues
-/agoy.analisis.code --focus=maintainability,scalability
+### ✅ DO
 
-# Step 3: Get recommendations
-/agoy.ask.recommendation --context="Address architecture issues"
+1. **Be Specific with Patterns**
+   ```bash
+   ✅ /agoy.analisis.code --files="src/auth/**/*.ts"
+   ❌ /agoy.analisis.code
+   ```
 
-# Step 4: Create improvement plan
-/agoy.plan.create --based-on="architecture-analysis"
-```
+2. **Use Appropriate Depth**
+   ```bash
+   ✅ Quick first, then deep on problems
+   ❌ Always deep (wastes time)
+   ```
+
+3. **Combine Focus Areas**
+   ```bash
+   ✅ --focus=security,performance
+   ❌ Multiple separate commands
+   ```
+
+---
+
+### ❌ DON'T
+
+1. **Don't Overuse Deep Analysis** - Reserve for critical code
+2. **Don't Ignore Context** - Use `--context` for better results
+3. **Don't Skip Parameters** - Parameters guide analysis focus
+4. **Don't Mix Languages** - Analyze separately
 
 ---
 
 ## 🧩 Extensibility
 
-### Adding Custom Commands
-
-Custom commands bisa ditambahkan dengan format:
-
-```
-/agoy.<custom-category>.<custom-action> [parameters]
+### Custom Commands
+```bash
+/agoy.company.audit --type=compliance
+/agoy.team.onboard --member="new-dev"
 ```
 
-**Example:**
-```
-/agoy.company.audit --type=security
-/agoy.team.onboard --member="new-developer"
-/agoy.project.setup --framework=nextjs
-```
-
-### Adding Custom Parameters
-
-Custom parameters untuk specific project needs:
-
-```
-/agoy.analisis.code \
-  --custom-rules="company-standards.yaml" \
-  --team-size=5 \
-  --sprint-duration=2weeks
+### Custom Parameters
+```bash
+/agoy.analisis.code --custom-rules="company-standards.yaml"
 ```
 
 ---
 
-## 🎯 Best Practices
+## 📊 Response Format
 
-### DO ✅
-
-1. **Be Specific** - Use parameters untuk fokus analysis
-   ```
-   ✅ /agoy.analisis.code --files="src/auth/*.js" --focus=security
-   ❌ /agoy.analisis.code
-   ```
-
-2. **Use Appropriate Depth** - Start quick, then deep dive
-   ```
-   ✅ Quick overview first → Deep analysis on issues
-   ❌ Always deep analysis (waste time)
-   ```
-
-3. **Chain Commands** - Build complex workflows
-   ```
-   ✅ Analyze → Recommend → Plan → Implement
-   ❌ Single command for everything
-   ```
-
-4. **Specify Language** - When auto-detection might fail
-   ```
-   ✅ /agoy.analisis.code --lang=typescript
-   ❌ Assume language (might detect wrong)
-   ```
-
----
-
-### DON'T ❌
-
-1. **Don't Overuse Deep Analysis**
-   - Deep analysis is expensive (time)
-   - Use for critical areas only
-
-2. **Don't Ignore Parameters**
-   - Parameters focus the analysis
-   - Generic commands = generic results
-
-3. **Don't Skip Context**
-   - Provide context untuk better recommendations
-   - Use `--context` parameter
-
-4. **Don't Mix Languages**
-   - One language per command
-   - Separate analysis for polyglot projects
-
----
-
-## 📊 Command Response Format
-
-Setiap command mengikuti standard response format:
+All commands follow standard response protocol:
 
 ```markdown
 [Acknowledgment] [Command Echo]
-
 🔍 [Progress Updates]
-...
-
-📊 [Results/Report]
-...
-
+📊 [Structured Results]
 💡 [Recommendations]
-...
-
 ✅ [Next Steps]
-...
 ```
 
-See `response-protocol.md` untuk details tentang acknowledgments dan formats.
-
----
-
-## 🌍 Language Support
-
-AGOY Command System mendukung:
-
-### Programming Languages
-- Kotlin
-- JavaScript/TypeScript
-- Python
-- Java
-- Go
-- Rust
-- PHP
-- Ruby
-- Swift
-- C/C++
-- C#
-
-### Output Languages
-- Indonesia (id)
-- English (en)
-- Spanish (es)
-- Japanese (ja)
-
-Lihat `language-detection.md` untuk automatic detection system.
+See `response-protocol.md` for detailed specifications.
 
 ---
 
 ## 🔗 Related Documentation
 
-- **Response Protocol:** `response-protocol.md`
-- **Language Detection:** `language-detection.md`
-- **AI Tool Compatibility:** `ai-tool-compatibility.md`
-- **Language Adapters:** `../languages/`
-- **i18n Support:** `../i18n/`
+- **Response Protocol:** `response-protocol.md` - Response formats
+- **Language Detection:** `language-detection.md` - Auto-detection system
+- **AI Tool Compatibility:** `ai-tool-compatibility.md` - Integration guides
+- **Language Adapters:** `../languages/*.md` - Language-specific guides
 
 ---
 
 **Last Updated:** October 30, 2025  
-**Version:** 2.0.0  
+**Version:** 2.3.0  
 **Status:** ✅ Production Ready
+
+---
+

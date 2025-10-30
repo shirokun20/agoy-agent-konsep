@@ -1,0 +1,7 @@
+# Dependencies for AGOY Agent
+# Generated from pyproject.toml - Install with: pip install -r requirements.txt
+
+# Core dependencies
+rich>=13.0.0,<14.0.0
+
+# Development dependencies (install with: pip install -r requirements-dev.txt)

@@ -1,0 +1,20 @@
+# Development dependencies for AGOY Agent
+# Install with: pip install -r requirements-dev.txt
+
+# Include core dependencies
+-r requirements.txt
+
+# Testing
+pytest>=8.0.0,<9.0.0
+pytest-cov>=4.1.0,<5.0.0
+pytest-mock>=3.12.0,<4.0.0
+pytest-xdist>=3.5.0,<4.0.0
+
+# Code quality
+mypy>=1.8.0,<2.0.0
+black>=24.0.0,<25.0.0
+flake8>=7.0.0,<8.0.0
+isort>=5.13.0,<6.0.0
+
+# Git hooks
+pre-commit>=3.6.0,<4.0.0

@@ -4,6 +4,10 @@
 **Language Code:** en  
 **Region:** Global
 
+> **📌 Note:** This file is for AI Agent internal reference only.  
+> It is NOT copied to user projects. Response language is controlled via `--ui-lang` parameter.  
+> User projects only receive AGENTS.md with embedded response protocol.
+
 ---
 
 ## 🗣️ Acknowledgments

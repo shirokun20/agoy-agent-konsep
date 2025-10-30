@@ -1,726 +1,426 @@
 # 📊 Data Analysis Report
 
-**Generated:** [Timestamp]  
-**Data Source:** [Database | Models | API]  
-**Scope:** [What was analyzed]  
-**Agent:** Agoy Agent v1.0.0
+**Generated:** {{timestamp}}  
+**Scope:** {{scope}}  
+**Database/API:** {{data_source_name}}  
+**Agent:** AGOY Agent v2.3.0
 
 ---
 
 ## Executive Summary
 
-[2-3 kalimat ringkasan key findings tentang struktur data, relationships, dan optimization opportunities]
+{{summary}}
+
+**Overall Data Quality Score:** {{score}}/10
 
 ---
 
-## 📈 Overall Assessment
+## 🎯 Data Overview
 
-| Aspect | Score | Status | Notes |
-|--------|-------|--------|-------|
-| Structure Quality | 8.0/10 | ✅ Good | Well-organized schema |
-| Normalization | 7.5/10 | ✅ Good | Mostly 3NF compliant |
-| Relationships | 8.5/10 | ✅ Excellent | Clear foreign keys |
-| Naming Consistency | 7.0/10 | ⚠️ Mixed | Some inconsistencies |
-| Data Types | 8.0/10 | ✅ Good | Appropriate types used |
-| Constraints | 7.0/10 | ⚠️ Needs Work | Missing some constraints |
+### Data Sources
+1. **{{source_1_name}}** - {{source_1_type}} - {{source_1_description}}
+2. **{{source_2_name}}** - {{source_2_type}} - {{source_2_description}}
+3. **{{source_3_name}}** - {{source_3_type}} - {{source_3_description}}
 
-**Overall Score:** 7.7/10 (Good)
-
----
-
-## 🗂️ Data Models Overview
-
-### Entity Summary
-
-| Entity | Fields | Relationships | Status | Notes |
-|--------|--------|---------------|--------|-------|
-| User | 8 | 3 (Profile, Posts, Comments) | ✅ Good | Core entity |
-| Profile | 12 | 1 (User) | ✅ Good | 1:1 relationship |
-| Post | 10 | 2 (User, Comments) | ✅ Good | Well structured |
-| Comment | 6 | 2 (User, Post) | ✅ Good | Simple & clean |
-| Category | 5 | 1 (Posts) | ⚠️ Issues | Missing fields |
-
-**Total Entities:** 5  
-**Total Relationships:** 9
+### Data Volume
+- **Total Records:** {{total_records}}
+- **Total Tables/Collections:** {{total_tables}}
+- **Storage Size:** {{storage_size}}
+- **Growth Rate:** {{growth_rate}}
 
 ---
 
-## 🟢 Strengths
+## 🟢 Data Strengths
 
-### 1. Clear Relationship Structure
+### 1. {{strength_1_title}}
+{{strength_1_description}}
 
-**What's Good:**
-- ✅ Foreign keys properly defined
-- ✅ Cascade rules appropriate
-- ✅ Indexes on foreign keys
-- ✅ Clear ownership relationships
+**Evidence:**
+- {{strength_1_evidence_1}}
+- {{strength_1_evidence_2}}
 
-**Example:**
-```kotlin
-@Entity(
-    tableName = "comments",
-    foreignKeys = [
-        ForeignKey(
-            entity = User::class,
-            parentColumns = ["id"],
-            childColumns = ["user_id"],
-            onDelete = ForeignKey.CASCADE
-        ),
-        ForeignKey(
-            entity = Post::class,
-            parentColumns = ["id"],
-            childColumns = ["post_id"],
-            onDelete = ForeignKey.CASCADE
-        )
-    ],
-    indices = [Index("user_id"), Index("post_id")]
-)
-data class Comment(...)
-```
+**Benefits:**
+- {{strength_1_benefit_1}}
+- {{strength_1_benefit_2}}
 
 ---
 
-### 2. Appropriate Data Types
+### 2. {{strength_2_title}}
+{{strength_2_description}}
 
-**What's Good:**
-- ✅ String lengths defined appropriately
-- ✅ Timestamps use Long/Date types
-- ✅ Boolean flags for status
-- ✅ Numeric types match requirements
-
-**Example:**
-```kotlin
-data class User(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    @ColumnInfo(name = "email") val email: String,      // Appropriate
-    @ColumnInfo(name = "created_at") val createdAt: Long, // Timestamp
-    @ColumnInfo(name = "is_active") val isActive: Boolean = true
-)
-```
+**Evidence:**
+- {{strength_2_evidence_1}}
+- {{strength_2_evidence_2}}
 
 ---
 
-### 3. Normalization
-
-**What's Good:**
-- ✅ Most entities in 3NF (Third Normal Form)
-- ✅ No duplicate data storage
-- ✅ Atomic values
-- ✅ Proper table separation
+### 3. {{strength_3_title}}
+{{strength_3_description}}
 
 ---
 
-## 🟡 Areas for Improvement
+## 🟡 Data Quality Issues
 
-### 1. Naming Inconsistencies (Priority: Medium)
-
-**Issue:** Mixed naming conventions across entities
-
-**Examples:**
-```kotlin
-// ❌ Inconsistent naming
-data class User(
-    val userId: Long,        // camelCase
-    val user_name: String,   // snake_case - inconsistent!
-    val Email: String        // PascalCase - wrong!
-)
-```
-
-**Recommendation:**
-```kotlin
-// ✅ Consistent naming (pick one style)
-data class User(
-    val userId: Long,        // camelCase for Kotlin
-    val userName: String,
-    val email: String
-)
-
-// With @ColumnInfo untuk database mapping
-@ColumnInfo(name = "user_id") val userId: Long
-@ColumnInfo(name = "user_name") val userName: String
-@ColumnInfo(name = "email") val email: String
-```
-
-**Impact:** Better code readability, easier maintenance  
-**Effort:** 2-3 hours  
-**Files Affected:** All model classes
-
----
-
-### 2. Missing Constraints (Priority: High)
-
-**Issue:** Beberapa fields tidak memiliki proper constraints
+### 1. {{issue_1_title}}
+**Severity:** {{issue_1_severity}}  
+**Affected Data:** {{issue_1_affected_data}}
 
 **Current State:**
-```kotlin
-// ❌ Missing constraints
-data class User(
-    val email: String,           // No unique constraint
-    val age: Int,                // No range validation
-    val status: String           // No enum/check constraint
-)
-```
-
-**Recommendation:**
-```kotlin
-// ✅ With proper constraints
-data class User(
-    @ColumnInfo(name = "email")
-    val email: String,           // Add UNIQUE index separately
-    
-    @ColumnInfo(name = "age")
-    val age: Int,                // Add validation in DAO/Repository
-    
-    @ColumnInfo(name = "status")
-    val status: UserStatus       // Use enum instead
-)
-
-enum class UserStatus {
-    ACTIVE, INACTIVE, SUSPENDED
-}
-
-// In Entity annotation
-@Entity(
-    tableName = "users",
-    indices = [
-        Index(value = ["email"], unique = true)
-    ]
-)
-```
-
-**Impact:** Data integrity, prevent invalid data  
-**Effort:** 3-4 hours  
-**Files Affected:** `User.kt`, `Post.kt`, DAOs
-
----
-
-### 3. Missing Default Values (Priority: Medium)
-
-**Issue:** Beberapa nullable fields could have sensible defaults
-
-**Current State:**
-```kotlin
-// ❌ Potentially null fields without defaults
-data class Profile(
-    val bio: String?,            // Could default to empty
-    val avatarUrl: String?,      // Could default to placeholder
-    val lastActive: Long?        // Could default to current time
-)
-```
-
-**Recommendation:**
-```kotlin
-// ✅ With sensible defaults
-data class Profile(
-    val bio: String = "",                          // Empty by default
-    val avatarUrl: String = DEFAULT_AVATAR_URL,    // Placeholder
-    val lastActive: Long = System.currentTimeMillis()
-)
-
-companion object {
-    const val DEFAULT_AVATAR_URL = "assets://avatar_placeholder.png"
-}
-```
-
-**Impact:** Less null checking, cleaner code  
-**Effort:** 1-2 hours  
-**Files Affected:** `Profile.kt`, `Settings.kt`
-
----
-
-### 4. Redundant Data Storage (Priority: Low)
-
-**Issue:** Some derived/computed data is stored
-
-**Current State:**
-```kotlin
-// ❌ Storing computed data
-data class Post(
-    val content: String,
-    val wordCount: Int,          // Can be computed
-    val characterCount: Int      // Can be computed
-)
-```
-
-**Recommendation:**
-```kotlin
-// ✅ Compute on-demand
-data class Post(
-    val content: String
-) {
-    val wordCount: Int get() = content.split("\\s+".toRegex()).size
-    val characterCount: Int get() = content.length
-}
-
-// Or if needed for queries, compute during insert
-```
-
-**Impact:** Reduced storage, no sync issues  
-**Effort:** 2-3 hours  
-**Files Affected:** `Post.kt`, related DAOs
-
----
-
-## 🔴 Critical Issues
-
-### 1. Missing Indexes on Query Fields (Priority: Critical)
-
-**Issue:** Frequently queried fields tanpa index
+{{issue_1_current}}
 
 **Problem:**
-```kotlin
-// ❌ No index on frequently queried field
-@Query("SELECT * FROM posts WHERE status = :status ORDER BY created_at DESC")
-fun getPostsByStatus(status: String): Flow<List<Post>>
+{{issue_1_problem}}
 
-// Table definition without index on 'status'
-@Entity(tableName = "posts")
-data class Post(...)
-```
+**Impact:**
+- {{issue_1_impact_1}}
+- {{issue_1_impact_2}}
 
-**Solution:**
-```kotlin
-// ✅ Add composite index
-@Entity(
-    tableName = "posts",
-    indices = [
-        Index(value = ["status", "created_at"])  // Composite index
-    ]
-)
-data class Post(...)
-```
-
-**Impact:** Query performance (could be 10-100x faster)  
-**Effort:** 30 minutes  
-**Action:** ADD IMMEDIATELY
-
----
-
-### 2. Potential Data Loss - No Cascade Strategy (Priority: Critical)
-
-**Issue:** Deleting parent doesn't handle child records
-
-**Problem:**
-```kotlin
-// ❌ No cascade defined
-@Entity(
-    tableName = "posts",
-    foreignKeys = [
-        ForeignKey(
-            entity = User::class,
-            parentColumns = ["id"],
-            childColumns = ["user_id"]
-            // No onDelete defined!
-        )
-    ]
-)
-```
-
-**Solution:**
-```kotlin
-// ✅ Define cascade behavior
-@Entity(
-    tableName = "posts",
-    foreignKeys = [
-        ForeignKey(
-            entity = User::class,
-            parentColumns = ["id"],
-            childColumns = ["user_id"],
-            onDelete = ForeignKey.CASCADE  // Or RESTRICT based on requirement
-        )
-    ]
-)
-```
-
-**Impact:** Data integrity, prevent orphaned records  
-**Effort:** 1 hour  
-**Action:** FIX IMMEDIATELY
-
----
-
-## 🔍 Entity-by-Entity Analysis
-
-### User Entity
-
-**Score:** 8.5/10 (Excellent)
-
-```kotlin
-@Entity(tableName = "users")
-data class User(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val email: String,
-    val username: String,
-    val passwordHash: String,
-    val createdAt: Long,
-    val isActive: Boolean = true
-)
-```
-
-**✅ Strengths:**
-- Clear primary key strategy
-- Appropriate fields
-- Good default values
-- Password properly hashed (not plain text)
-
-**⚠️ Issues:**
-- Missing unique constraint on email
-- Missing unique constraint on username
-- No index on email (frequently queried)
-
-**💡 Recommendations:**
-1. Add unique indices on email and username
-2. Add index on isActive for filtering
-3. Consider adding updatedAt timestamp
-
----
-
-### Profile Entity
-
-**Score:** 7.5/10 (Good)
-
-```kotlin
-@Entity(
-    tableName = "profiles",
-    foreignKeys = [
-        ForeignKey(
-            entity = User::class,
-            parentColumns = ["id"],
-            childColumns = ["user_id"],
-            onDelete = ForeignKey.CASCADE
-        )
-    ]
-)
-data class Profile(
-    @PrimaryKey val userId: Long,
-    val displayName: String?,
-    val bio: String?,
-    val avatarUrl: String?,
-    val location: String?,
-    val website: String?
-)
-```
-
-**✅ Strengths:**
-- Proper 1:1 relationship with User
-- Correct cascade behavior
-- Optional fields (nullable)
-
-**⚠️ Issues:**
-- Too many nullable fields (could have defaults)
-- No validation on URLs
-- Missing timestamps (createdAt, updatedAt)
-
-**💡 Recommendations:**
-1. Add default values for nullable fields
-2. Consider URL validation in repository layer
-3. Add audit timestamps
-
----
-
-### Post Entity
-
-**Score:** 7.0/10 (Needs Improvement)
-
-```kotlin
-@Entity(tableName = "posts")
-data class Post(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val userId: Long,
-    val title: String,
-    val content: String,
-    val status: String,  // "draft", "published", "archived"
-    val createdAt: Long,
-    val publishedAt: Long?
-)
-```
-
-**✅ Strengths:**
-- Clear structure
-- Timestamps properly tracked
-- Support for draft/published workflow
-
-**⚠️ Issues:**
-- status field is String (should be enum)
-- Missing foreign key definition
-- No index on userId
-- No index on status + createdAt (common query)
-
-**💡 Recommendations:**
-1. Use enum for status
-2. Add foreign key to User
-3. Add composite index (userId, status, createdAt)
-
----
-
-## 📊 Relationship Analysis
-
-### Entity Relationship Diagram
-
-```
-User (1) ─────────────── (1) Profile
-  │
-  │ (1:N)
-  ├────────────────────> Post (N)
-  │                        │
-  │ (1:N)                  │ (1:N)
-  └────────────────────> Comment (N)
-                           │
-                           └──────────> Post (N:1)
-```
-
-### Relationship Quality
-
-| From | To | Type | Quality | Issues |
-|------|-------|------|---------|--------|
-| User | Profile | 1:1 | ✅ Excellent | None |
-| User | Post | 1:N | ⚠️ Good | Missing FK definition |
-| User | Comment | 1:N | ⚠️ Good | Missing FK definition |
-| Post | Comment | 1:N | ✅ Good | Properly defined |
-
----
-
-## 🎯 Data Optimization Opportunities
-
-### 1. Add Strategic Indexes
-
-**High Impact Queries:**
-```sql
--- Query 1: Get user posts (very frequent)
-SELECT * FROM posts WHERE user_id = ? ORDER BY created_at DESC;
--- Recommended Index: (user_id, created_at)
-
--- Query 2: Get published posts (homepage)
-SELECT * FROM posts WHERE status = 'published' ORDER BY created_at DESC;
--- Recommended Index: (status, created_at)
-
--- Query 3: Search users by email (login)
-SELECT * FROM users WHERE email = ?;
--- Recommended Index: (email) UNIQUE
-```
+**Recommended Fix:**
+{{issue_1_solution}}
 
 **Implementation:**
-```kotlin
-@Entity(
-    tableName = "posts",
-    indices = [
-        Index(value = ["user_id", "created_at"]),
-        Index(value = ["status", "created_at"])
-    ]
-)
-
-@Entity(
-    tableName = "users",
-    indices = [
-        Index(value = ["email"], unique = true),
-        Index(value = ["username"], unique = true)
-    ]
-)
+```sql
+{{issue_1_sql_example}}
 ```
-
-**Impact:** 10-100x faster queries  
-**Effort:** 1 hour
 
 ---
 
-### 2. Denormalization for Read Performance
+### 2. {{issue_2_title}}
+**Severity:** {{issue_2_severity}}  
+**Affected Data:** {{issue_2_affected_data}}
 
-**Current:** Multiple joins untuk common queries
+**Current State:**
+{{issue_2_current}}
 
-```kotlin
-// ❌ Multiple queries needed
-val user = userDao.getUser(userId)
-val profile = profileDao.getProfile(userId)
-val postCount = postDao.getPostCount(userId)
-```
+**Problem:**
+{{issue_2_problem}}
 
-**Recommendation:** Create read-optimized view/model
-
-```kotlin
-// ✅ Denormalized view for common read
-data class UserWithStats(
-    @Embedded val user: User,
-    @Embedded val profile: Profile,
-    @ColumnInfo(name = "post_count") val postCount: Int,
-    @ColumnInfo(name = "comment_count") val commentCount: Int
-)
-
-@Query("""
-    SELECT u.*, p.*, 
-           COUNT(DISTINCT po.id) as post_count,
-           COUNT(DISTINCT c.id) as comment_count
-    FROM users u
-    LEFT JOIN profiles p ON u.id = p.user_id
-    LEFT JOIN posts po ON u.id = po.user_id
-    LEFT JOIN comments c ON u.id = c.user_id
-    WHERE u.id = :userId
-    GROUP BY u.id
-""")
-fun getUserWithStats(userId: Long): Flow<UserWithStats>
-```
-
-**Impact:** Faster reads, fewer queries  
-**Effort:** 2-3 hours  
-**Trade-off:** More complex queries, updated less frequently
+**Recommended Fix:**
+{{issue_2_solution}}
 
 ---
 
-### 3. Pagination Support
+### 3. {{issue_3_title}}
+**Severity:** {{issue_3_severity}}  
+**Affected Data:** {{issue_3_affected_data}}
 
-**Issue:** Loading all records at once
+**Current State:**
+{{issue_3_current}}
 
-```kotlin
-// ❌ Load everything
-@Query("SELECT * FROM posts ORDER BY created_at DESC")
-fun getAllPosts(): Flow<List<Post>>  // Could be thousands!
+**Problem:**
+{{issue_3_problem}}
+
+**Recommended Fix:**
+{{issue_3_solution}}
+
+---
+
+## 🔴 Critical Data Issues
+
+### Issue 1: {{critical_1_title}}
+**Severity:** {{critical_1_severity}}  
+**Affected Tables:** {{critical_1_tables}}  
+**Data Loss Risk:** {{critical_1_risk}}
+
+**Problem:**
+{{critical_1_problem}}
+
+**Impact:**
+- {{critical_1_impact_1}}
+- {{critical_1_impact_2}}
+- {{critical_1_impact_3}}
+
+**Immediate Action Required:**
+{{critical_1_action}}
+
+**Solution Steps:**
+1. {{critical_1_step_1}}
+2. {{critical_1_step_2}}
+3. {{critical_1_step_3}}
+
+**SQL Example:**
+```sql
+{{critical_1_sql}}
 ```
 
-**Recommendation:** Use Paging 3
+---
 
-```kotlin
-// ✅ Paginated query
-@Query("SELECT * FROM posts ORDER BY created_at DESC")
-fun getPostsPaginated(): PagingSource<Int, Post>
+### Issue 2: {{critical_2_title}}
+**Severity:** {{critical_2_severity}}  
+**Affected Tables:** {{critical_2_tables}}
 
-// In Repository
-fun getPostsFlow(): Flow<PagingData<Post>> {
-    return Pager(
-        config = PagingConfig(pageSize = 20),
-        pagingSourceFactory = { postDao.getPostsPaginated() }
-    ).flow
-}
+**Problem:**
+{{critical_2_problem}}
+
+**Solution:**
+{{critical_2_solution}}
+
+---
+
+## 📊 Data Metrics
+
+### Table/Collection Analysis
+
+| Table/Collection | Records | Size | Growth/Month | Indexes | Foreign Keys | Status |
+|------------------|---------|------|--------------|---------|--------------|--------|
+| {{table_1}} | {{records_1}} | {{size_1}} | {{growth_1}} | {{indexes_1}} | {{fk_1}} | {{status_1}} |
+| {{table_2}} | {{records_2}} | {{size_2}} | {{growth_2}} | {{indexes_2}} | {{fk_2}} | {{status_2}} |
+| {{table_3}} | {{records_3}} | {{size_3}} | {{growth_3}} | {{indexes_3}} | {{fk_3}} | {{status_3}} |
+
+---
+
+### Data Quality Metrics
+
+| Metric | Current | Target | Status | Priority |
+|--------|---------|--------|--------|----------|
+| Completeness | {{metric_completeness}}% | 95% | {{status_completeness}} | {{priority_completeness}} |
+| Accuracy | {{metric_accuracy}}% | 98% | {{status_accuracy}} | {{priority_accuracy}} |
+| Consistency | {{metric_consistency}}% | 95% | {{status_consistency}} | {{priority_consistency}} |
+| Uniqueness | {{metric_uniqueness}}% | 100% | {{status_uniqueness}} | {{priority_uniqueness}} |
+| Validity | {{metric_validity}}% | 98% | {{status_validity}} | {{priority_validity}} |
+| Timeliness | {{metric_timeliness}}% | 95% | {{status_timeliness}} | {{priority_timeliness}} |
+
+---
+
+### Normalization Assessment
+
+| Table | 1NF | 2NF | 3NF | BCNF | Issues | Recommendation |
+|-------|-----|-----|-----|------|--------|----------------|
+| {{table_1}} | {{nf_1_1nf}} | {{nf_1_2nf}} | {{nf_1_3nf}} | {{nf_1_bcnf}} | {{nf_1_issues}} | {{nf_1_recommendation}} |
+| {{table_2}} | {{nf_2_1nf}} | {{nf_2_2nf}} | {{nf_2_3nf}} | {{nf_2_bcnf}} | {{nf_2_issues}} | {{nf_2_recommendation}} |
+| {{table_3}} | {{nf_3_1nf}} | {{nf_3_2nf}} | {{nf_3_3nf}} | {{nf_3_bcnf}} | {{nf_3_issues}} | {{nf_3_recommendation}} |
+
+✅ = Compliant | ⚠️ = Partial | ❌ = Non-compliant
+
+---
+
+## 🔗 Relationship Analysis
+
+### Entity Relationships
+
+```
+{{relationship_diagram}}
 ```
 
-**Impact:** Better memory usage, faster initial load  
-**Effort:** 3-4 hours
+### Key Relationships
+
+#### {{relationship_1_name}}
+- **Type:** {{relationship_1_type}}
+- **Tables:** {{relationship_1_tables}}
+- **Cardinality:** {{relationship_1_cardinality}}
+- **Integrity:** {{relationship_1_integrity}}
+- **Issues:** {{relationship_1_issues}}
+
+---
+
+#### {{relationship_2_name}}
+- **Type:** {{relationship_2_type}}
+- **Tables:** {{relationship_2_tables}}
+- **Cardinality:** {{relationship_2_cardinality}}
+- **Integrity:** {{relationship_2_integrity}}
+- **Issues:** {{relationship_2_issues}}
+
+---
+
+#### {{relationship_3_name}}
+- **Type:** {{relationship_3_type}}
+- **Tables:** {{relationship_3_tables}}
+- **Cardinality:** {{relationship_3_cardinality}}
+- **Integrity:** {{relationship_3_integrity}}
+- **Issues:** {{relationship_3_issues}}
+
+---
+
+## 🔍 Data Patterns & Insights
+
+### Pattern 1: {{pattern_1_title}}
+**Observation:** {{pattern_1_observation}}  
+**Frequency:** {{pattern_1_frequency}}  
+**Implication:** {{pattern_1_implication}}
+
+---
+
+### Pattern 2: {{pattern_2_title}}
+**Observation:** {{pattern_2_observation}}  
+**Frequency:** {{pattern_2_frequency}}  
+**Implication:** {{pattern_2_implication}}
+
+---
+
+### Anomalies Detected
+1. {{anomaly_1}} - **Impact:** {{anomaly_1_impact}}
+2. {{anomaly_2}} - **Impact:** {{anomaly_2_impact}}
+3. {{anomaly_3}} - **Impact:** {{anomaly_3_impact}}
 
 ---
 
 ## 💡 Recommendations
 
-### High Priority
+### High Priority (Immediate Action)
 
-#### 1. Add Critical Indexes
-**Why:** Massive performance improvement  
-**Impact:** ⭐⭐⭐⭐⭐  
-**Effort:** ⏱️ 1 hour  
-**Action:**
-1. Add index on users.email (unique)
-2. Add composite index on posts (user_id, created_at)
-3. Add composite index on posts (status, created_at)
-4. Test query performance
+#### 1. {{recommendation_high_1_title}}
+**Issue:** {{recommendation_high_1_issue}}  
+**Solution:** {{recommendation_high_1_solution}}  
+**Effort:** {{recommendation_high_1_effort}}  
+**Impact:** {{recommendation_high_1_impact}}
 
-#### 2. Fix Cascade Behaviors
-**Why:** Prevent data integrity issues  
-**Impact:** ⭐⭐⭐⭐⭐  
-**Effort:** ⏱️ 1 hour  
-**Action:**
-1. Define onDelete cascade for all foreign keys
-2. Decide CASCADE vs RESTRICT per relationship
-3. Test deletion scenarios
-
-#### 3. Standardize Naming
-**Why:** Code consistency, maintainability  
-**Impact:** ⭐⭐⭐⭐  
-**Effort:** ⏱️ 2-3 hours  
-**Action:**
-1. Choose naming convention (recommend camelCase)
-2. Update all model classes
-3. Use @ColumnInfo for database mapping
-4. Update migration scripts
+**Implementation:**
+```sql
+{{recommendation_high_1_sql}}
+```
 
 ---
 
-### Medium Priority
-
-#### 4. Add Data Constraints
-**Why:** Data integrity  
-**Impact:** ⭐⭐⭐  
-**Effort:** ⏱️ 3-4 hours
-
-#### 5. Implement Pagination
-**Why:** Performance for large datasets  
-**Impact:** ⭐⭐⭐  
-**Effort:** ⏱️ 3-4 hours
+#### 2. {{recommendation_high_2_title}}
+**Issue:** {{recommendation_high_2_issue}}  
+**Solution:** {{recommendation_high_2_solution}}  
+**Effort:** {{recommendation_high_2_effort}}  
+**Impact:** {{recommendation_high_2_impact}}
 
 ---
 
-### Low Priority
+### Medium Priority (Next Sprint)
 
-#### 6. Add Denormalized Views
-**Why:** Read optimization  
-**Impact:** ⭐⭐  
-**Effort:** ⏱️ 2-3 hours
+#### 3. {{recommendation_medium_1_title}}
+**Issue:** {{recommendation_medium_1_issue}}  
+**Solution:** {{recommendation_medium_1_solution}}  
+**Effort:** {{recommendation_medium_1_effort}}  
+**Impact:** {{recommendation_medium_1_impact}}
 
-#### 7. Clean Up Redundant Data
-**Why:** Storage optimization  
-**Impact:** ⭐⭐  
-**Effort:** ⏱️ 2-3 hours
+---
+
+#### 4. {{recommendation_medium_2_title}}
+**Issue:** {{recommendation_medium_2_issue}}  
+**Solution:** {{recommendation_medium_2_solution}}  
+**Effort:** {{recommendation_medium_2_effort}}  
+**Impact:** {{recommendation_medium_2_impact}}
+
+---
+
+### Low Priority (Future Iteration)
+
+#### 5. {{recommendation_low_1_title}}
+**Issue:** {{recommendation_low_1_issue}}  
+**Solution:** {{recommendation_low_1_solution}}  
+**Effort:** {{recommendation_low_1_effort}}  
+**Impact:** {{recommendation_low_1_impact}}
 
 ---
 
 ## 📋 Action Plan
 
-### Immediate (This Week)
-- [ ] Add critical indexes (users.email, posts.user_id, etc.)
-- [ ] Fix foreign key cascade behaviors
-- [ ] Test performance improvement
+### Week 1-2: Critical Fixes
+- [ ] {{action_week1_item1}}
+- [ ] {{action_week1_item2}}
+- [ ] {{action_week1_item3}}
 
-### This Sprint (2 Weeks)
-- [ ] Standardize naming conventions
-- [ ] Add data constraints
-- [ ] Implement validation in repository layer
-- [ ] Add missing default values
+**Success Criteria:** {{action_week1_criteria}}
 
-### Next Sprint
-- [ ] Implement pagination for large lists
-- [ ] Create denormalized views for complex queries
-- [ ] Add audit timestamps where missing
-- [ ] Clean up redundant data storage
+---
 
-### Backlog
-- [ ] Consider caching strategy
-- [ ] Explore full-text search for content
-- [ ] Plan for data migration/versioning
-- [ ] Consider archive/soft-delete strategy
+### Week 3-4: Data Quality Enhancement
+- [ ] {{action_week3_item1}}
+- [ ] {{action_week3_item2}}
+- [ ] {{action_week3_item3}}
+
+**Success Criteria:** {{action_week3_criteria}}
+
+---
+
+### Month 2-3: Structure Optimization
+- [ ] {{action_month2_item1}}
+- [ ] {{action_month2_item2}}
+- [ ] {{action_month2_item3}}
+
+**Success Criteria:** {{action_month2_criteria}}
+
+---
+
+## 🛡️ Data Governance
+
+### Current State
+{{governance_current}}
+
+### Recommendations
+
+#### Access Control
+{{governance_access}}
+
+#### Backup & Recovery
+- **Current Backup Frequency:** {{backup_frequency}}
+- **Retention Period:** {{backup_retention}}
+- **Recovery Time Objective (RTO):** {{backup_rto}}
+- **Recovery Point Objective (RPO):** {{backup_rpo}}
+- **Issues:** {{backup_issues}}
+- **Recommendations:** {{backup_recommendations}}
+
+#### Data Privacy & Compliance
+{{governance_privacy}}
+
+#### Audit Trail
+{{governance_audit}}
+
+---
+
+## 📈 Performance Considerations
+
+### Query Performance Issues
+
+#### Slow Query 1: {{slow_query_1_name}}
+**Execution Time:** {{slow_query_1_time}}  
+**Frequency:** {{slow_query_1_frequency}}  
+**Problem:** {{slow_query_1_problem}}
+
+**Current Query:**
+```sql
+{{slow_query_1_current}}
+```
+
+**Optimized Query:**
+```sql
+{{slow_query_1_optimized}}
+```
+
+**Expected Improvement:** {{slow_query_1_improvement}}
+
+---
+
+#### Slow Query 2: {{slow_query_2_name}}
+**Execution Time:** {{slow_query_2_time}}  
+**Problem:** {{slow_query_2_problem}}  
+**Solution:** {{slow_query_2_solution}}
+
+---
+
+### Index Recommendations
+
+| Table | Column(s) | Type | Reason | Expected Speedup |
+|-------|-----------|------|--------|------------------|
+| {{index_1_table}} | {{index_1_columns}} | {{index_1_type}} | {{index_1_reason}} | {{index_1_speedup}} |
+| {{index_2_table}} | {{index_2_columns}} | {{index_2_type}} | {{index_2_reason}} | {{index_2_speedup}} |
+| {{index_3_table}} | {{index_3_columns}} | {{index_3_type}} | {{index_3_reason}} | {{index_3_speedup}} |
 
 ---
 
 ## 📎 Appendix
 
-### Database Statistics
+### A. Data Dictionary
+{{appendix_dictionary}}
 
-```
-Total Tables: 5
-Total Columns: 41
-Total Indexes: 3 (Need 8 more!)
-Total Foreign Keys: 4
-Total Constraints: 2 (Need more!)
+### B. Sample Queries Used for Analysis
+{{appendix_queries}}
 
-Size Estimates:
-- Users: ~100KB per 1000 users
-- Posts: ~500KB per 1000 posts
-- Comments: ~200KB per 1000 comments
-```
+### C. Data Migration Scripts (if applicable)
+{{appendix_migration}}
 
-### Migration Considerations
-
-When implementing changes:
-1. Create migration scripts for schema changes
-2. Test migrations with sample data
-3. Backup before running on production
-4. Plan for zero-downtime migrations if needed
-
-### References
-- [Room Database Best Practices](https://developer.android.com/training/data-storage/room)
-- [Database Normalization](https://en.wikipedia.org/wiki/Database_normalization)
-- [Android SQLite Performance](https://developer.android.com/training/data-storage/sqlite#performance)
+### D. References
+- {{reference_1}}
+- {{reference_2}}
+- {{reference_3}}
 
 ---
 
-**Report Generated by:** Agoy Agent v1.0.0  
-**Next Review Recommended:** After schema changes implemented  
-**Confidence Level:** High
-
----
-
-**🎯 Key Takeaway:** Data structure solid overall, tapi perlu immediate attention untuk indexes dan foreign key constraints. Dengan improvements yang recommended, query performance bisa meningkat 10-100x dan data integrity akan terjamin.
+**Report Generated By:** AGOY Agent v2.3.0  
+**Analysis Duration:** {{analysis_duration}}  
+**Tables/Collections Analyzed:** {{tables_analyzed}}  
+**Records Scanned:** {{records_scanned}}
