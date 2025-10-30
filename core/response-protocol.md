@@ -108,16 +108,35 @@ Use emoji for visual feedback:
 
 ---
 
+## ❓ When to Ask for Clarification
+
+Ask for clarification when:
+- User request is ambiguous or underspecified
+- Multiple valid interpretations exist
+- Critical decisions need user input
+- Implementation options have significant trade-offs
+
+**Use:** `templates/clarification-template.md` for structured clarification requests
+
+**Example triggers:**
+- "Add authentication" → Which method?
+- "Improve performance" → Which area?
+- "Refactor code" → What's the goal?
+
+---
+
 ## 🔗 Related Documentation
 
 - **Command System:** `command-system.md` - Available commands
 - **Language Detection:** `language-detection.md` - Auto-detection
 - **Templates:** `../templates/*.md` - Report formats
+- **Clarification Template:** `../templates/clarification-template.md` - Request missing info
+- **i18n System:** `../i18n/README.md` - Multilingual responses
 
 ---
 
 **Last Updated:** October 30, 2025  
-**Version:** 2.3.0  
+**Version:** 2.4.0  
 **Status:** ✅ Production Ready
 
 ---
