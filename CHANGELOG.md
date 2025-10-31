@@ -406,7 +406,7 @@ AGOY Agent follows [Semantic Versioning](https://semver.org/):
 ## Upgrade Guides
 
 ### From v2.x to v3.0 (Planned)
-See [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md) Section: "Migration Strategy (v2.x to v3.0)"
+See [AGOY-IMPROVEMENT-ROADMAP.md](./docs/design/AGOY-IMPROVEMENT-ROADMAP.md) Section: "Migration Strategy (v2.x to v3.0)"
 
 Key steps:
 1. Backup current setup
@@ -475,10 +475,10 @@ Migration steps:
 
 ## Links
 
-- **Documentation**: [AGOY-AGENT.md](./AGOY-AGENT.md)
+- **Documentation**: [AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md)
 - **README**: [README.md](./README.md)
-- **v2.0 Changes**: [WHATS-NEW-v2.0.md](./WHATS-NEW-v2.0.md)
-- **v3.0 Roadmap**: [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md)
+- **v2.0 Changes**: [WHATS-NEW-v2.0.md](./docs/guides/WHATS-NEW-v2.0.md)
+- **v3.0 Roadmap**: [AGOY-IMPROVEMENT-ROADMAP.md](./docs/design/AGOY-IMPROVEMENT-ROADMAP.md)
 - **Issue Tracker**: (Add link when available)
 - **Discussions**: (Add link when available)
 

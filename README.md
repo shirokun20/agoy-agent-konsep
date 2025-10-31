@@ -607,11 +607,11 @@ Free to use and customize for your projects.
 ### Core Documentation
 - **Main Documentation:** [AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md)
 - **Changelog:** [CHANGELOG.md](./CHANGELOG.md) 🆕
-- **Version History:** [VERSION-HISTORY.md](./VERSION-HISTORY.md) 🆕
-- **v2.0 What's New:** [WHATS-NEW-v2.0.md](./WHATS-NEW-v2.0.md)
+- **Version History:** [VERSION-HISTORY.md](./docs/history/VERSION-HISTORY.md) 🆕
+- **v2.0 What's New:** [WHATS-NEW-v2.0.md](./docs/guides/WHATS-NEW-v2.0.md)
 
 ### Planning & Roadmap
-- **v3.0 Improvement Roadmap:** [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md) 🆕
+- **v3.0 Improvement Roadmap:** [AGOY-IMPROVEMENT-ROADMAP.md](./docs/design/AGOY-IMPROVEMENT-ROADMAP.md) 🆕
   - Comprehensive analysis of GitHub Spec-Kit & OpenSpec
   - Detailed enhancement plan for v3.0
   - 16-week implementation roadmap
@@ -654,7 +654,7 @@ Based on comprehensive analysis of [GitHub Spec-Kit](https://github.com/github/s
 
 **Target Release:** v3.0-beta in January 2026, stable in February 2026
 
-See [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md) for complete details.
+See [AGOY-IMPROVEMENT-ROADMAP.md](./docs/design/AGOY-IMPROVEMENT-ROADMAP.md) for complete details.
 
 ---
 

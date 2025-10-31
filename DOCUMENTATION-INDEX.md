@@ -8,7 +8,7 @@
 
 ### Quick Start Path
 1. **[README.md](./README.md)** - Project overview and quick start (5 min read)
-2. **[AGOY-AGENT.md](./AGOY-AGENT.md)** - Complete user guide (30 min read)
+2. **[AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md)** - Complete user guide (30 min read)
 3. **Try your first command!**
 
 ### For Different Roles
@@ -155,48 +155,48 @@ python3 agoy-cli.py
 
 ## 🎯 By Use Case
 
-### I Want to...
+#### I Want to...
 
 #### Get Started Quickly
 1. [README.md](./README.md) - Quick start section
-2. [AGOY-AGENT.md](./AGOY-AGENT.md) - Quick start guide
+2. [AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md) - Quick start guide
 3. Run CLI to generate `AGENTS.md` for your AI tool
 
 #### Understand v3.0 Plans
-1. [EXECUTIVE-SUMMARY.md](./EXECUTIVE-SUMMARY.md) - High-level overview
-2. [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md) - Detailed roadmap
-3. [VERSION-HISTORY.md](./VERSION-HISTORY.md) - Timeline and comparison
+1. [EXECUTIVE-SUMMARY.md](./docs/guides/EXECUTIVE-SUMMARY.md) - High-level overview
+2. [AGOY-IMPROVEMENT-ROADMAP.md](./docs/design/AGOY-IMPROVEMENT-ROADMAP.md) - Detailed roadmap
+3. [VERSION-HISTORY.md](./docs/history/VERSION-HISTORY.md) - Timeline and comparison
 
 #### Analyze Code
-1. [AGOY-AGENT.md](./AGOY-AGENT.md) - `/agoy.analisis.code` command
+1. [AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md) - `/agoy.analisis.code` command
 2. `languages/[your-language].md` - Language-specific guidance
 3. `templates/code-analysis-report.md` - Expected output
 
 #### Implement Spec-Driven Development
-1. [AGOY-AGENT.md](./AGOY-AGENT.md) - Spec commands section
+1. [AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md) - Spec commands section
 2. `examples/example-spec-driven-workflow.md` - Complete example
 3. `templates/spec-template.md` - Spec format
 
 #### Integrate with My AI Tool
 1. Run `python3 agoy-cli.py` - Generate AGENTS.md
-2. [AGOY-AGENT.md](./AGOY-AGENT.md) - Integration guidelines
+2. [AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md) - Integration guidelines
 3. `core/ai-tool-compatibility.md` - Technical patterns
 4. `AGENTS.md` works with ALL 8 supported AI tools!
 
 #### Learn Best Practices
 1. `languages/[your-language].md` - Language best practices
-2. [AGOY-AGENT.md](./AGOY-AGENT.md) - Best practices section
+2. [AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md) - Best practices section
 3. `examples/` - Real-world examples
 
 #### Migrate from v1.x or v2.x
-1. [WHATS-NEW-v2.0.md](./WHATS-NEW-v2.0.md) - v1.x to v2.0
+1. [WHATS-NEW-v2.0.md](./docs/guides/WHATS-NEW-v2.0.md) - v1.x to v2.0
 2. [CHANGELOG.md](./CHANGELOG.md) - All version changes
-3. [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md) - v2.x to v3.0 (planned)
+3. [AGOY-IMPROVEMENT-ROADMAP.md](./docs/design/AGOY-IMPROVEMENT-ROADMAP.md) - v2.x to v3.0 (planned)
 
 #### Understand the Roadmap
-1. [EXECUTIVE-SUMMARY.md](./EXECUTIVE-SUMMARY.md) - Business case
-2. [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md) - Complete plan
-3. [VERSION-HISTORY.md](./VERSION-HISTORY.md) - Visual timeline
+1. [EXECUTIVE-SUMMARY.md](./docs/guides/EXECUTIVE-SUMMARY.md) - Business case
+2. [AGOY-IMPROVEMENT-ROADMAP.md](./docs/design/AGOY-IMPROVEMENT-ROADMAP.md) - Complete plan
+3. [VERSION-HISTORY.md](./docs/history/VERSION-HISTORY.md) - Visual timeline
 
 ---
 
@@ -205,7 +205,7 @@ python3 agoy-cli.py
 ### Current Version (v2.3.0)
 **Essential:**
 - [README.md](./README.md)
-- [AGOY-AGENT.md](./AGOY-AGENT.md)
+- [AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md)
 - [CHANGELOG.md](./CHANGELOG.md)
 
 **Reference:**
@@ -216,9 +216,9 @@ python3 agoy-cli.py
 
 ### Future Version (v3.0.0 - Planned)
 **Planning:**
-- [EXECUTIVE-SUMMARY.md](./EXECUTIVE-SUMMARY.md)
-- [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md)
-- [VERSION-HISTORY.md](./VERSION-HISTORY.md)
+- [EXECUTIVE-SUMMARY.md](./docs/guides/EXECUTIVE-SUMMARY.md)
+- [AGOY-IMPROVEMENT-ROADMAP.md](./docs/design/AGOY-IMPROVEMENT-ROADMAP.md)
+- [VERSION-HISTORY.md](./docs/history/VERSION-HISTORY.md)
 
 **Will Include (Planned):**
 - `docs/getting-started/` - Getting started guides
@@ -229,7 +229,7 @@ python3 agoy-cli.py
 
 ### Previous Versions
 **v2.0-v2.2:**
-- [WHATS-NEW-v2.0.md](./WHATS-NEW-v2.0.md) - Migration guide
+- [WHATS-NEW-v2.0.md](./docs/guides/WHATS-NEW-v2.0.md) - Migration guide
 - [CHANGELOG.md](./CHANGELOG.md) - Version details
 
 **v1.0:**
@@ -242,7 +242,7 @@ python3 agoy-cli.py
 ### Finding Information
 
 #### Command Reference
-Search in: [AGOY-AGENT.md](./AGOY-AGENT.md)
+Search in: [AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md)
 - Use Ctrl+F / Cmd+F
 - Search for `/agoy.` followed by command category
 - Example: `/agoy.analisis`, `/agoy.spec`
@@ -263,7 +263,7 @@ Browse: `languages/[your-language].md`
 #### Version Information
 Check:
 - [CHANGELOG.md](./CHANGELOG.md) - Detailed changes
-- [VERSION-HISTORY.md](./VERSION-HISTORY.md) - Visual timeline
+- [VERSION-HISTORY.md](./docs/history/VERSION-HISTORY.md) - Visual timeline
 - [README.md](./README.md) - Current version info
 
 ---
@@ -277,15 +277,15 @@ Check:
 
 ### Path 2: Comprehensive (2 hours)
 1. Read [README.md](./README.md) (15 min)
-2. Read [AGOY-AGENT.md](./AGOY-AGENT.md) (45 min)
+2. Read [AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md) (45 min)
 3. Review language adapter (15 min)
 4. Try example workflows (30 min)
 5. Explore advanced features (15 min)
 
 ### Path 3: Enterprise Decision Maker (1 hour)
-1. Read [EXECUTIVE-SUMMARY.md](./EXECUTIVE-SUMMARY.md) (15 min)
-2. Review [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md) sections (30 min)
-3. Check [VERSION-HISTORY.md](./VERSION-HISTORY.md) (15 min)
+1. Read [EXECUTIVE-SUMMARY.md](./docs/guides/EXECUTIVE-SUMMARY.md) (15 min)
+2. Review [AGOY-IMPROVEMENT-ROADMAP.md](./docs/design/AGOY-IMPROVEMENT-ROADMAP.md) sections (30 min)
+3. Check [VERSION-HISTORY.md](./docs/history/VERSION-HISTORY.md) (15 min)
 
 ### Path 4: Technical Deep Dive (4 hours)
 1. Read all core documentation (1 hour)

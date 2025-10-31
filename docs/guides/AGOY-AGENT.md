@@ -110,7 +110,7 @@ agoy-agent/                     ← 🆕 Localized documentation bundle
 - `--focus`: Focus areas (comma-separated)
 - `--format`: Output format (markdown | json | html)
 
-See [core/command-system.md](./core/command-system.md) for complete details.
+See [core/command-system.md](../../core/command-system.md) for complete details.
 
 ---
 
@@ -125,7 +125,7 @@ See [core/command-system.md](./core/command-system.md) for complete details.
 | 🇪🇸 Spanish | "¡Entendido, Jefe!" | "¡Vale, Jefe!" | "Entendido." |
 | 🇯🇵 Japanese | "了解しました、司令官！" | "了解っす、ボス！" | "承知しました。" |
 
-See [core/response-protocol.md](./core/response-protocol.md) for complete response formats.
+See [core/response-protocol.md](../../core/response-protocol.md) for complete response formats.
 
 ---
 
@@ -210,7 +210,7 @@ Agoy Agent v2.0 automatically detects your programming language and applies lang
 - **Python**: PEP 8, type hints, list comprehensions
 - **Go**: Error handling, goroutines, defer patterns
 
-See language-specific adapters in [languages/](./languages/) directory.
+See language-specific adapters in [languages/](../../languages/) directory.
 
 **Output Template:** See `templates/code-analysis-report.md`
 
@@ -685,7 +685,7 @@ python3 agoy-cli.py
 - 📝 Simple, readable Markdown format
 - 🚀 Automatic detection by AI tools
 
-See [CLI documentation](./agoy-cli.py) for details.
+See [CLI documentation](../../agoy-cli.py) for details.
 
 ---
 
@@ -700,7 +700,7 @@ All supported AI tools automatically detect and read `AGENTS.md`:
 
 **No manual configuration needed!** Just run the CLI and you're done.
 
-For advanced patterns, see: [core/ai-tool-compatibility.md](./core/ai-tool-compatibility.md)
+For advanced patterns, see: [core/ai-tool-compatibility.md](../../core/ai-tool-compatibility.md)
 
 ---
 
@@ -794,7 +794,7 @@ Agoy Agent bisa di-customize:
   - 🎨 Enhanced Template System
   - ✅ Quality Gates & Validation
   - 📊 Interactive Project Dashboard
-  - See [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md) for complete roadmap
+  - See [AGOY-IMPROVEMENT-ROADMAP.md](../design/AGOY-IMPROVEMENT-ROADMAP.md) for complete roadmap
 
 - **v2.3.0** (Oct 30, 2025) - Universal AGENTS.md & Modern CLI
   - ✅ Single AGENTS.md file for ALL AI tools
@@ -828,7 +828,7 @@ Agoy Agent bisa di-customize:
   - Spec-driven development support
   - Universal AI tool compatibility
 
-**For detailed version history:** See [CHANGELOG.md](./CHANGELOG.md) and [VERSION-HISTORY.md](./VERSION-HISTORY.md)
+**For detailed version history:** See [CHANGELOG.md](../../CHANGELOG.md) and [VERSION-HISTORY.md](../history/VERSION-HISTORY.md)
 
 ---
 

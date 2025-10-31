@@ -455,10 +455,10 @@ docs/
 ### Current Version (v2.3.0)
 - **Install:** `pip install agoy-agent` (when published)
 - **Usage:** `python3 agoy-cli.py`
-- **Docs:** [AGOY-AGENT.md](./AGOY-AGENT.md)
+- **Docs:** [AGOY-AGENT.md](../guides/AGOY-AGENT.md)
 
 ### Upcoming Version (v3.0.0)
-- **Roadmap:** [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md)
+- **Roadmap:** [AGOY-IMPROVEMENT-ROADMAP.md](../design/AGOY-IMPROVEMENT-ROADMAP.md)
 - **Feedback:** Open issues and discussions
 - **Beta Testing:** Sign up for v3.0-beta access (coming soon)
 

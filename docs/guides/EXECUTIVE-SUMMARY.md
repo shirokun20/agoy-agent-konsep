@@ -439,7 +439,7 @@ Phase 4: Launch & Iteration (Weeks 13-16)
 5. **Monitor** progress via milestones
 
 ### For Developers
-1. **Read** [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md)
+1. **Read** [AGOY-IMPROVEMENT-ROADMAP.md](../design/AGOY-IMPROVEMENT-ROADMAP.md)
 2. **Review** technical architecture
 3. **Provide** feedback on design
 4. **Join** development team
@@ -469,11 +469,11 @@ AGOY Agent v3.0 represents a **strategic evolution** from a specialized tool to 
 
 ## 📄 Related Documents
 
-- **Complete Roadmap:** [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md)
-- **Version History:** [VERSION-HISTORY.md](./VERSION-HISTORY.md)
-- **Changelog:** [CHANGELOG.md](./CHANGELOG.md)
+- **Complete Roadmap:** [AGOY-IMPROVEMENT-ROADMAP.md](../design/AGOY-IMPROVEMENT-ROADMAP.md)
+- **Version History:** [VERSION-HISTORY.md](../history/VERSION-HISTORY.md)
+- **Changelog:** [CHANGELOG.md](../../CHANGELOG.md)
 - **Current Documentation:** [AGOY-AGENT.md](./AGOY-AGENT.md)
-- **README:** [README.md](./README.md)
+- **README:** [README.md](../../README.md)
 
 ---
 
