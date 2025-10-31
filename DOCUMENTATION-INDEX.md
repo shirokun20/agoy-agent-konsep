@@ -16,20 +16,20 @@
 #### 👨‍💻 Developers
 Start with:
 1. [README.md](./README.md) - Overview
-2. [AGOY-AGENT.md](./AGOY-AGENT.md) - Complete guide
+2. [AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md) - Complete guide
 3. Choose your language adapter in `languages/`
 4. Run CLI to generate `AGENTS.md` for your project
 
 #### 👔 Managers & Decision Makers
 Start with:
-1. [EXECUTIVE-SUMMARY.md](./EXECUTIVE-SUMMARY.md) - High-level overview (10 min)
-2. [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md) - Strategic planning (30 min)
-3. [VERSION-HISTORY.md](./VERSION-HISTORY.md) - Product evolution (15 min)
+1. [EXECUTIVE-SUMMARY.md](./docs/guides/EXECUTIVE-SUMMARY.md) - High-level overview (10 min)
+2. [AGOY-IMPROVEMENT-ROADMAP.md](./docs/design/AGOY-IMPROVEMENT-ROADMAP.md) - Strategic planning (30 min)
+3. [VERSION-HISTORY.md](./docs/history/VERSION-HISTORY.md) - Product evolution (15 min)
 
 #### 🏢 Enterprise Teams
 Start with:
-1. [EXECUTIVE-SUMMARY.md](./EXECUTIVE-SUMMARY.md) - Business case
-2. [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md) - v3.0 features
+1. [EXECUTIVE-SUMMARY.md](./docs/guides/EXECUTIVE-SUMMARY.md) - Business case
+2. [AGOY-IMPROVEMENT-ROADMAP.md](./docs/design/AGOY-IMPROVEMENT-ROADMAP.md) - v3.0 features
 3. Generate `AGENTS.md` with CLI for team setup
 
 ---
@@ -41,22 +41,22 @@ Start with:
 | Document | Purpose | Read Time | Audience |
 |----------|---------|-----------|----------|
 | [README.md](./README.md) | Project overview, quick start, features | 5-10 min | Everyone |
-| [AGOY-AGENT.md](./AGOY-AGENT.md) | Complete user guide and command reference | 30-45 min | Users & Developers |
-| [EXECUTIVE-SUMMARY.md](./EXECUTIVE-SUMMARY.md) | Business overview and v3.0 highlights | 10-15 min | Stakeholders |
+| [AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md) | Complete user guide and command reference | 30-45 min | Users & Developers |
+| [EXECUTIVE-SUMMARY.md](./docs/guides/EXECUTIVE-SUMMARY.md) | Business overview and v3.0 highlights | 10-15 min | Stakeholders |
 
 ### Planning & Strategy
 
 | Document | Purpose | Read Time | Audience |
 |----------|---------|-----------|----------|
-| [AGOY-IMPROVEMENT-ROADMAP.md](./AGOY-IMPROVEMENT-ROADMAP.md) | Comprehensive v3.0 enhancement plan | 45-60 min | Technical Leaders |
-| [VERSION-HISTORY.md](./VERSION-HISTORY.md) | Visual timeline and feature evolution | 15-20 min | Product Teams |
+| [AGOY-IMPROVEMENT-ROADMAP.md](./docs/design/AGOY-IMPROVEMENT-ROADMAP.md) | Comprehensive v3.0 enhancement plan | 45-60 min | Technical Leaders |
+| [VERSION-HISTORY.md](./docs/history/VERSION-HISTORY.md) | Visual timeline and feature evolution | 15-20 min | Product Teams |
 | [CHANGELOG.md](./CHANGELOG.md) | Detailed version changes | 10-15 min | Developers |
 
 ### Migration & Updates
 
 | Document | Purpose | Read Time | Audience |
 |----------|---------|-----------|----------|
-| [WHATS-NEW-v2.0.md](./WHATS-NEW-v2.0.md) | v2.0 migration guide | 15-20 min | v1.x users |
+| [WHATS-NEW-v2.0.md](./docs/guides/WHATS-NEW-v2.0.md) | v2.0 migration guide | 15-20 min | v1.x users |
 | [CHANGELOG.md](./CHANGELOG.md) | Complete change log | 10-15 min | All users |
 
 ---

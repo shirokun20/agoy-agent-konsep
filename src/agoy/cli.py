@@ -30,7 +30,7 @@ class AgoyCLI:
     AGOY Agent documentation bundles.
     """
 
-    VERSION = "2.3.0"
+    VERSION = "3.0.0-alpha.1"
 
     # Language options: code -> (name, emoji_name, acknowledgment)
     LANGUAGE_OPTIONS = {

@@ -1,7 +1,7 @@
 [project]
 name = "agoy-agent"
-version = "2.3.0"
-description = "Universal AI Development Assistant - Multi-language code analysis tool for AI coding assistants"
+version = "3.0.0-alpha.1"
+description = "Universal AI Development Assistant - Spec-driven development platform with constitutional framework"
 authors = [
     {name = "AGOY Team", email = "team@agoy.dev"}
 ]
@@ -23,6 +23,8 @@ classifiers = [
 
 dependencies = [
     "rich>=13.0.0,<14.0.0",
+    "pydantic>=2.0.0,<3.0.0",
+    "pyyaml>=6.0.0,<7.0.0",
 ]
 
 [project.optional-dependencies]

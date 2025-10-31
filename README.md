@@ -605,7 +605,7 @@ Free to use and customize for your projects.
 ## 📚 Additional Resources
 
 ### Core Documentation
-- **Main Documentation:** [AGOY-AGENT.md](./AGOY-AGENT.md)
+- **Main Documentation:** [AGOY-AGENT.md](./docs/guides/AGOY-AGENT.md)
 - **Changelog:** [CHANGELOG.md](./CHANGELOG.md) 🆕
 - **Version History:** [VERSION-HISTORY.md](./VERSION-HISTORY.md) 🆕
 - **v2.0 What's New:** [WHATS-NEW-v2.0.md](./WHATS-NEW-v2.0.md)
