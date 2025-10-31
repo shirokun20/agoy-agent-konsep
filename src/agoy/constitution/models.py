@@ -72,7 +72,7 @@ class QualityGate(BaseModel):
 
     name: str = Field(..., min_length=3, max_length=100, description="Gate name")
     phase: str = Field(..., description="Workflow phase (constitution, specification, etc.)")
-    criteria: List[str] = Field(..., min_items=1, description="Pass criteria")
+    criteria: List[str] = Field(..., min_length=1, description="Pass criteria")
     blocking: bool = Field(default=True, description="Whether failure blocks progress")
     automated: bool = Field(default=False, description="Can be automatically checked")
 
@@ -108,7 +108,7 @@ class Constitution(BaseModel):
 
     # Core principles
     principles: List[ConstitutionPrinciple] = Field(
-        ..., min_items=1, description="Constitutional principles"
+        ..., min_length=1, description="Constitutional principles"
     )
 
     # Quality & Compliance
