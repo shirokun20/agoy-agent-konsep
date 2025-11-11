@@ -1,0 +1,174 @@
+name: Feature Request
+description: Suggest a new feature or enhancement for AGOY Agent
+title: "[Feature] "
+labels: ["enhancement", "beta-feedback"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Thank you for suggesting a feature!
+        
+        Your feedback helps improve AGOY Agent. Please provide detailed information about the feature you'd like to see.
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: How important is this feature to your workflow?
+      options:
+        - Critical - Blocking my work
+        - High - Would significantly improve my workflow
+        - Medium - Nice to have
+        - Low - Minor improvement
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feature Category
+      description: Which area does this feature relate to?
+      multiple: true
+      options:
+        - Constitutional Framework
+        - Change Management
+        - Specification System
+        - Workflow Engine
+        - Template System
+        - Quality Assurance
+        - Analytics & Reporting
+        - CLI/UX
+        - Documentation
+        - AI Tool Integration
+        - Multi-Language Support
+        - Project Structure
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem are you trying to solve? Why is this feature needed?
+      placeholder: |
+        Example: "When working on large projects with multiple teams, it's difficult to..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: Proposed Solution
+      description: Describe your ideal solution. How would this feature work?
+      placeholder: |
+        Example: "Add a command `/agoy.team.dashboard` that shows..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: use_cases
+    attributes:
+      label: Use Cases
+      description: Provide specific examples of how you would use this feature
+      placeholder: |
+        Example use case 1: When starting a new project...
+        Example use case 2: During code review...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: What other solutions have you tried or considered?
+      placeholder: |
+        Example: "I currently use... but it doesn't..."
+
+  - type: textarea
+    id: mockups
+    attributes:
+      label: Mockups/Examples
+      description: |
+        Add any mockups, screenshots, or examples that illustrate your feature request.
+        Drag and drop images here or paste URLs.
+      placeholder: |
+        You can paste images here or provide links to mockups
+
+  - type: dropdown
+    id: breaking_change
+    attributes:
+      label: Breaking Change
+      description: Would this feature require breaking changes to existing functionality?
+      options:
+        - "No - Backward compatible"
+        - "Yes - Requires breaking changes"
+        - "Unsure"
+    validations:
+      required: true
+
+  - type: textarea
+    id: success_criteria
+    attributes:
+      label: Success Criteria
+      description: How would you measure if this feature is successful?
+      placeholder: |
+        Example:
+        - [ ] Reduces time to create specifications by 50%
+        - [ ] Supports all programming languages
+        - [ ] Clear error messages
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact Assessment
+      description: Who would benefit from this feature?
+      multiple: true
+      options:
+        - Individual developers
+        - Small teams (2-5 people)
+        - Medium teams (6-20 people)
+        - Large teams (20+ people)
+        - Enterprise organizations
+        - Open source projects
+        - Educational users
+        - All users
+    validations:
+      required: true
+
+  - type: input
+    id: agoy_version
+    attributes:
+      label: AGOY Agent Version
+      description: Which version are you currently using?
+      placeholder: "e.g., 3.0.0-rc1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional Context
+      description: Add any other context, research, or references about the feature request
+      placeholder: |
+        Example: "Similar to how GitHub Actions works..."
+        Links to related issues, documentation, etc.
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Pre-submission Checklist
+      description: Please confirm the following before submitting
+      options:
+        - label: I have searched existing issues to avoid duplicates
+          required: true
+        - label: I have provided clear use cases for this feature
+          required: true
+        - label: I have considered the impact on existing functionality
+          required: true
+        - label: I am willing to help test this feature if implemented
+          required: false

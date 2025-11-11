@@ -5,9 +5,11 @@ This module provides functionality to track progress within each workflow phase,
 including task completion, time tracking, and overall workflow progress calculation.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, asdict
 from datetime import datetime
 from typing import Dict, Optional
+from pathlib import Path
+import json
 
 from .models import WorkflowPhase
 
@@ -77,14 +79,175 @@ class WorkflowTracker:
     
     Attributes:
         phase_progress: Dictionary mapping phases to their progress
+        project_path: Path to project root for persistence
     """
     phase_progress: Dict[WorkflowPhase, PhaseProgress] = field(default_factory=dict)
+    project_path: Optional[Path] = None
     
     def __post_init__(self):
         """Initialize progress tracking for all phases."""
         for phase in WorkflowPhase:
             if phase not in self.phase_progress:
                 self.phase_progress[phase] = PhaseProgress(phase=phase)
+        
+        # Load existing progress if path provided
+        if self.project_path:
+            self.load_progress()
+    
+    @property
+    def progress_file(self) -> Optional[Path]:
+        """Get path to progress file"""
+        if not self.project_path:
+            return None
+        return self.project_path / ".agoy" / "workflow-progress.json"
+    
+    def has_active_workflow(self) -> bool:
+        """Check if there's an active workflow"""
+        if not self.progress_file or not self.progress_file.exists():
+            return False
+        
+        # Check if any phase is started but not completed
+        for phase_prog in self.phase_progress.values():
+            if phase_prog.is_started and not phase_prog.is_completed:
+                return True
+        return False
+    
+    def get_current_state(self) -> Dict:
+        """Get current workflow state as dictionary"""
+        # Find current phase (first started but not completed)
+        current_phase = None
+        for phase in WorkflowPhase:
+            phase_prog = self.get_phase_progress(phase)
+            if phase_prog.is_started and not phase_prog.is_completed:
+                current_phase = phase.value
+                break
+        
+        # Count completed phases
+        completed_phases = sum(
+            1 for p in self.phase_progress.values() if p.is_completed
+        )
+        
+        # Get start time (earliest phase start)
+        start_times = [
+            p.started_at for p in self.phase_progress.values() 
+            if p.started_at
+        ]
+        start_time = min(start_times) if start_times else datetime.now()
+        
+        return {
+            "phases": [p.value for p in WorkflowPhase],
+            "completed_phases": completed_phases,
+            "current_phase": current_phase or "none",
+            "start_time": start_time.isoformat(),
+            "overall_progress": self.calculate_overall_progress(),
+        }
+    
+    def save_progress(self) -> None:
+        """Save progress to file"""
+        if not self.progress_file:
+            return
+        
+        # Ensure directory exists
+        self.progress_file.parent.mkdir(parents=True, exist_ok=True)
+        
+        # Convert to serializable format
+        data = {
+            "version": "1.0",
+            "last_updated": datetime.now().isoformat(),
+            "overall_progress": self.calculate_overall_progress(),
+            "phases": {}
+        }
+        
+        for phase, phase_prog in self.phase_progress.items():
+            data["phases"][phase.value] = {
+                "progress": phase_prog.progress,
+                "tasks_completed": phase_prog.tasks_completed,
+                "tasks_total": phase_prog.tasks_total,
+                "started_at": phase_prog.started_at.isoformat() if phase_prog.started_at else None,
+                "completed_at": phase_prog.completed_at.isoformat() if phase_prog.completed_at else None,
+            }
+        
+        # Save to file
+        self.progress_file.write_text(json.dumps(data, indent=2))
+    
+    def load_progress(self) -> None:
+        """Load progress from file"""
+        if not self.progress_file or not self.progress_file.exists():
+            return
+        
+        try:
+            data = json.loads(self.progress_file.read_text())
+            
+            # Load phase progress
+            for phase_name, phase_data in data.get("phases", {}).items():
+                try:
+                    phase = WorkflowPhase(phase_name)
+                    phase_prog = self.phase_progress[phase]
+                    
+                    phase_prog.progress = phase_data.get("progress", 0.0)
+                    phase_prog.tasks_completed = phase_data.get("tasks_completed", 0)
+                    phase_prog.tasks_total = phase_data.get("tasks_total", 0)
+                    
+                    if phase_data.get("started_at"):
+                        phase_prog.started_at = datetime.fromisoformat(phase_data["started_at"])
+                    if phase_data.get("completed_at"):
+                        phase_prog.completed_at = datetime.fromisoformat(phase_data["completed_at"])
+                except (ValueError, KeyError):
+                    continue
+        except Exception:
+            pass  # Ignore load errors, start fresh
+    
+    def calculate_velocity(self) -> Optional[float]:
+        """
+        Calculate workflow velocity (phases per day)
+        
+        Returns:
+            Velocity in phases per day, or None if insufficient data
+        """
+        completed = [p for p in self.phase_progress.values() if p.is_completed and p.duration_seconds]
+        
+        if not completed:
+            return None
+        
+        total_time = sum(p.duration_seconds for p in completed)
+        total_days = total_time / 86400  # Convert to days
+        
+        if total_days == 0:
+            return None
+        
+        return len(completed) / total_days
+    
+    def estimate_completion_date(self, current_phase: WorkflowPhase) -> Optional[datetime]:
+        """
+        Estimate completion date based on velocity
+        
+        Args:
+            current_phase: Current workflow phase
+            
+        Returns:
+            Estimated completion date, or None if cannot estimate
+        """
+        velocity = self.calculate_velocity()
+        if not velocity:
+            return None
+        
+        # Count remaining phases
+        remaining = 0
+        found_current = False
+        for phase in WorkflowPhase:
+            if phase == current_phase:
+                found_current = True
+            if found_current:
+                phase_prog = self.get_phase_progress(phase)
+                if not phase_prog.is_completed:
+                    remaining += (1.0 - phase_prog.progress)
+        
+        # Calculate days remaining
+        days_remaining = remaining / velocity
+        
+        # Add to current date
+        from datetime import timedelta
+        return datetime.now() + timedelta(days=days_remaining)
     
     def set_phase_progress(
         self,
@@ -113,6 +276,10 @@ class WorkflowTracker:
         # Auto-complete phase if progress reaches 1.0
         if progress >= 1.0 and not phase_prog.is_completed:
             self.complete_phase(phase)
+        
+        # Save progress
+        if self.project_path:
+            self.save_progress()
     
     def get_phase_progress(self, phase: WorkflowPhase) -> PhaseProgress:
         """
@@ -138,6 +305,8 @@ class WorkflowTracker:
         phase_prog = self.get_phase_progress(phase)
         if not phase_prog.is_started:
             phase_prog.started_at = datetime.now()
+            if self.project_path:
+                self.save_progress()
     
     def complete_phase(self, phase: WorkflowPhase) -> None:
         """
@@ -150,6 +319,8 @@ class WorkflowTracker:
         if not phase_prog.is_completed:
             phase_prog.completed_at = datetime.now()
             phase_prog.progress = 1.0
+            if self.project_path:
+                self.save_progress()
     
     def calculate_overall_progress(self) -> float:
         """

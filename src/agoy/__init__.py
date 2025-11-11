@@ -4,7 +4,7 @@ A modern CLI tool for generating AI agent documentation bundles
 that work with all major AI coding assistants.
 """
 
-__version__ = "2.3.0"
+__version__ = "3.0.0-rc1"
 __author__ = "AGOY Team"
 __license__ = "MIT"
 

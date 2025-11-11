@@ -1,0 +1,13 @@
+{
+  "backup_id": "20251111-111321",
+  "project_path": "/private/var/folders/9g/sq67l26j45b8rwvj7jd0y89m0000gn/T/pytest-of-asix/pytest-2/test_backup_before_migration0/v2_project",
+  "backup_path": "/Users/asix/Documents/AI/agoy-agent-konsep/.agoy/backups/agoy-backup-20251111-111321.tar.gz",
+  "created_at": "2025-11-11T11:13:21.656097",
+  "version": "2.3.0",
+  "size_bytes": 444,
+  "files_count": 3,
+  "checksum": "af24978a86ad256fdd85576e79d51121ab019cdb32aa917a0661a924d0bd9065",
+  "metadata": {
+    "exclude_patterns": "__pycache__,*.pyc,.git,node_modules,.venv,venv,.agoy/backups"
+  }
+}

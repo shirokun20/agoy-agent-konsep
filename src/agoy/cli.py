@@ -18,6 +18,7 @@ from rich.progress import BarColumn, Progress, SpinnerColumn, TextColumn
 from rich.prompt import Confirm, Prompt
 from rich.table import Table
 
+from agoy import __version__
 from agoy.exceptions import GenerationError, TemplateError, ValidationError
 from agoy.generator import AgoyGenerator, GenerationStats, get_acknowledgment
 
@@ -30,7 +31,7 @@ class AgoyCLI:
     AGOY Agent documentation bundles.
     """
 
-    VERSION = "3.0.0-alpha.1"
+    VERSION = __version__  # Import from agoy.__init__ for single source of truth
 
     # Language options: code -> (name, emoji_name, acknowledgment)
     LANGUAGE_OPTIONS = {

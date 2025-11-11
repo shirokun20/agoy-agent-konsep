@@ -282,6 +282,9 @@ class AgoyGenerator:
                 content.append(f"- `{item['cmd']}` - {item['desc']}")
             content.append("")
 
+        # Phase 3: Advanced Commands (v3.0+)
+        content.extend(self._generate_phase3_commands(lang))
+
         # Style section
         content.extend([t.get("style_section", "## Style"), ""])
         for principle in t.get("style_principles", []):
@@ -410,6 +413,182 @@ class AgoyGenerator:
         )
 
         return "\n".join(content)
+
+    def _generate_phase3_commands(self, lang: str) -> List[str]:
+        """
+        Generate Phase 3 (v3.0+) command documentation.
+        
+        Args:
+            lang: Language code
+            
+        Returns:
+            List of content lines
+        """
+        content = []
+        
+        # Command definitions for Phase 3
+        commands_data = {
+            "en": {
+                "constitutional": {
+                    "title": "### 🏛️ Constitutional Framework Commands",
+                    "commands": [
+                        ("/agoy.constitution.create", "Create project constitution with governance principles"),
+                        ("/agoy.constitution.update", "Update constitution principles or governance model"),
+                        ("/agoy.constitution.validate", "Check project compliance with constitution"),
+                        ("/agoy.constitution.show", "Display current constitution details"),
+                        ("/agoy.constitution.enforce", "Apply governance rules and compliance checking"),
+                        ("/agoy.constitution.export", "Export constitution to different formats"),
+                        ("/agoy.constitution.import", "Import constitution from file"),
+                    ]
+                },
+                "change": {
+                    "title": "### 🔄 Change Management Commands",
+                    "commands": [
+                        ("/agoy.change.propose", "Create structured change proposal"),
+                        ("/agoy.change.plan", "Create implementation plan for change"),
+                        ("/agoy.change.track", "Track change implementation progress"),
+                        ("/agoy.change.validate", "Validate change against specifications"),
+                        ("/agoy.change.archive", "Archive completed changes"),
+                        ("/agoy.change.list", "List all changes by state"),
+                        ("/agoy.change.show", "Show detailed change information"),
+                    ]
+                },
+                "workflow": {
+                    "title": "### 📋 Workflow Control Commands",
+                    "commands": [
+                        ("/agoy.workflow.init", "Initialize project workflow"),
+                        ("/agoy.workflow.status", "Show current workflow phase and progress"),
+                        ("/agoy.workflow.next", "Advance to next workflow phase"),
+                        ("/agoy.workflow.validate", "Validate current phase requirements"),
+                        ("/agoy.workflow.dashboard", "Show interactive project dashboard"),
+                    ]
+                },
+                "quality": {
+                    "title": "### ✅ Quality Assurance Commands",
+                    "commands": [
+                        ("/agoy.quality.validate", "Run comprehensive quality validation"),
+                        ("/agoy.quality.gates", "Check quality gates for current phase"),
+                        ("/agoy.quality.metrics", "Display quality metrics dashboard"),
+                        ("/agoy.quality.test", "Run automated quality tests"),
+                        ("/agoy.quality.report", "Generate quality assessment report"),
+                    ]
+                },
+                "analytics": {
+                    "title": "### 📊 Analytics & Reporting Commands",
+                    "commands": [
+                        ("/agoy.analytics.dashboard", "Show analytics dashboard"),
+                        ("/agoy.analytics.trends", "Analyze quality trends over time"),
+                        ("/agoy.analytics.progress", "Track project progress metrics"),
+                        ("/agoy.analytics.export", "Export analytics data (JSON, HTML, PDF)"),
+                        ("/agoy.analytics.report", "Generate comprehensive analytics report"),
+                    ]
+                },
+                "project": {
+                    "title": "### 🗂️ Project Management Commands",
+                    "commands": [
+                        ("/agoy.project.init", "Initialize AGOY project structure"),
+                        ("/agoy.project.status", "Show project status summary"),
+                        ("/agoy.project.validate", "Validate project structure"),
+                        ("/agoy.project.info", "Display project information"),
+                    ]
+                }
+            },
+            "id": {
+                "constitutional": {
+                    "title": "### 🏛️ Perintah Constitutional Framework",
+                    "commands": [
+                        ("/agoy.constitution.create", "Buat konstitusi project dengan prinsip governance"),
+                        ("/agoy.constitution.update", "Update prinsip konstitusi atau model governance"),
+                        ("/agoy.constitution.validate", "Cek kepatuhan project dengan konstitusi"),
+                        ("/agoy.constitution.show", "Tampilkan detail konstitusi saat ini"),
+                        ("/agoy.constitution.enforce", "Terapkan aturan governance dan compliance checking"),
+                        ("/agoy.constitution.export", "Export konstitusi ke berbagai format"),
+                        ("/agoy.constitution.import", "Import konstitusi dari file"),
+                    ]
+                },
+                "change": {
+                    "title": "### 🔄 Perintah Change Management",
+                    "commands": [
+                        ("/agoy.change.propose", "Buat proposal perubahan terstruktur"),
+                        ("/agoy.change.plan", "Buat rencana implementasi untuk perubahan"),
+                        ("/agoy.change.track", "Lacak progres implementasi perubahan"),
+                        ("/agoy.change.validate", "Validasi perubahan terhadap spesifikasi"),
+                        ("/agoy.change.archive", "Arsipkan perubahan yang sudah selesai"),
+                        ("/agoy.change.list", "Tampilkan semua perubahan berdasarkan status"),
+                        ("/agoy.change.show", "Tampilkan informasi detail perubahan"),
+                    ]
+                },
+                "workflow": {
+                    "title": "### 📋 Perintah Workflow Control",
+                    "commands": [
+                        ("/agoy.workflow.init", "Inisialisasi workflow project"),
+                        ("/agoy.workflow.status", "Tampilkan fase workflow dan progress saat ini"),
+                        ("/agoy.workflow.next", "Lanjut ke fase workflow berikutnya"),
+                        ("/agoy.workflow.validate", "Validasi requirement fase saat ini"),
+                        ("/agoy.workflow.dashboard", "Tampilkan dashboard project interaktif"),
+                    ]
+                },
+                "quality": {
+                    "title": "### ✅ Perintah Quality Assurance",
+                    "commands": [
+                        ("/agoy.quality.validate", "Jalankan validasi kualitas komprehensif"),
+                        ("/agoy.quality.gates", "Cek quality gates untuk fase saat ini"),
+                        ("/agoy.quality.metrics", "Tampilkan dashboard metrics kualitas"),
+                        ("/agoy.quality.test", "Jalankan automated quality tests"),
+                        ("/agoy.quality.report", "Generate laporan assessment kualitas"),
+                    ]
+                },
+                "analytics": {
+                    "title": "### 📊 Perintah Analytics & Reporting",
+                    "commands": [
+                        ("/agoy.analytics.dashboard", "Tampilkan dashboard analytics"),
+                        ("/agoy.analytics.trends", "Analisis trend kualitas sepanjang waktu"),
+                        ("/agoy.analytics.progress", "Lacak metrics progress project"),
+                        ("/agoy.analytics.export", "Export data analytics (JSON, HTML, PDF)"),
+                        ("/agoy.analytics.report", "Generate laporan analytics komprehensif"),
+                    ]
+                },
+                "project": {
+                    "title": "### 🗂️ Perintah Project Management",
+                    "commands": [
+                        ("/agoy.project.init", "Inisialisasi struktur project AGOY"),
+                        ("/agoy.project.status", "Tampilkan ringkasan status project"),
+                        ("/agoy.project.validate", "Validasi struktur project"),
+                        ("/agoy.project.info", "Tampilkan informasi project"),
+                    ]
+                }
+            }
+        }
+        
+        # Get language-specific data (fallback to English)
+        data = commands_data.get(lang, commands_data["en"])
+        
+        # Add Phase 3 header
+        if lang == "id":
+            content.extend([
+                "### 🚀 Fitur Phase 3 (v3.0+)",
+                "",
+                "AGOY Agent v3.0 menambahkan fitur enterprise-grade untuk spec-driven development:",
+                ""
+            ])
+        else:
+            content.extend([
+                "### 🚀 Phase 3 Features (v3.0+)",
+                "",
+                "AGOY Agent v3.0 adds enterprise-grade features for spec-driven development:",
+                ""
+            ])
+        
+        # Add each command category
+        for category_key in ["constitutional", "change", "workflow", "quality", "analytics", "project"]:
+            category = data.get(category_key, {})
+            if category:
+                content.append(category["title"])
+                for cmd, desc in category["commands"]:
+                    content.append(f"- `{cmd}` - {desc}")
+                content.append("")
+        
+        return content
 
     def _copy_language_adapters(self, prog_langs: List[str], target: Path) -> Tuple[int, int]:
         """

@@ -1,0 +1,81 @@
+# MANIFEST.in - Package Distribution File Manifest
+# This file specifies which files to include in the source distribution
+
+# Core documentation files
+include README.md
+include LICENSE
+include CHANGELOG.md
+include DOCUMENTATION-INDEX.md
+include pyproject.toml
+include requirements.txt
+include requirements-dev.txt
+
+# Core system files
+recursive-include core *.md
+recursive-include core *.txt
+recursive-include core *.json
+recursive-include core *.yaml
+recursive-include core *.yml
+
+# Template files
+recursive-include templates *.md
+recursive-include templates *.txt
+recursive-include templates *.json
+recursive-include templates *.yaml
+recursive-include templates *.yml
+recursive-include templates *.jinja2
+recursive-include templates *.j2
+
+# Language specifications
+recursive-include languages *.md
+recursive-include languages *.json
+recursive-include languages *.yaml
+recursive-include languages *.yml
+
+# Internationalization files
+recursive-include i18n *.json
+recursive-include i18n *.yaml
+recursive-include i18n *.yml
+recursive-include i18n *.po
+recursive-include i18n *.mo
+
+# Documentation
+recursive-include docs *.md
+recursive-include docs *.txt
+recursive-include docs *.rst
+
+# Source code (already handled by hatchling but good for sdist)
+recursive-include src *.py
+recursive-include src *.pyi
+recursive-include src py.typed
+
+# Test fixtures (for development installations)
+recursive-include tests/fixtures *.json
+recursive-include tests/fixtures *.yaml
+recursive-include tests/fixtures *.yml
+recursive-include tests/fixtures *.md
+recursive-include tests/fixtures *.txt
+
+# Exclude unwanted files
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude *.pyd
+global-exclude __pycache__
+global-exclude *.so
+global-exclude *.dylib
+global-exclude .DS_Store
+global-exclude .git*
+global-exclude .vscode
+global-exclude .idea
+global-exclude htmlcov
+global-exclude .coverage
+global-exclude coverage.xml
+global-exclude *.egg-info
+global-exclude dist
+global-exclude build
+
+# Exclude test output
+prune htmlcov
+prune .pytest_cache
+prune .mypy_cache
+prune .tox
