@@ -111,19 +111,30 @@ class TestInputSanitization:
             "test; rm -rf /",
             "test$(whoami)",
             "test`whoami`",
-            "test\\x00",  # null byte
+            "test\x00",  # null byte
             "test|whoami",
+            "test<script>",
+            "test&whoami",
         ]
         
+        manager = ProjectManager(project_root=Path("/tmp/test"))
+        
         for name in malicious_names:
-            # Should either reject or sanitize
-            try:
-                manager = ProjectManager(project_root=Path("/tmp/test"))
-                # ProjectManager should validate input
-                assert not any(c in name for c in [';', '|', '`', '$', '\\x00'])
-            except ValueError:
-                # Expected: validation should reject malicious input
-                pass
+            # Should reject malicious input
+            with pytest.raises(ValueError, match="dangerous character|path separators|invalid characters"):
+                manager._sanitize_project_name(name)
+        
+        # Test valid names
+        valid_names = [
+            "My Project",
+            "test-project_123",
+            "AGOY Agent",
+            "simple_name",
+        ]
+        
+        for name in valid_names:
+            sanitized = manager._sanitize_project_name(name)
+            assert sanitized == name  # Should remain unchanged for valid names
     
     def test_file_path_sanitization(self):
         """Test that file paths are validated to prevent traversal."""

@@ -276,30 +276,148 @@ class TemplateEngine:
         
         return templates
     
-    def create_template_from_file(
-        self,
-        template_id: str,
-        file_path: Path,
-        metadata: TemplateMetadata
-    ) -> Template:
+    def render_constitution_template(self, template_type: str) -> str:
         """
-        Create a template from a file.
+        Render a constitution template.
         
         Args:
-            template_id: Template identifier
-            file_path: Path to template file
-            metadata: Template metadata
+            template_type: Type of constitution template (startup, enterprise, opensource)
             
         Returns:
-            Template instance
+            Rendered constitution content
         """
-        with open(file_path, 'r') as f:
-            content = f.read()
+        # Basic constitution templates
+        templates = {
+            'startup': """# {{PROJECT_NAME}} Constitution
+
+## Core Principles
+
+### I. Library-First Principle
+Every feature MUST begin as a standalone library.
+No feature shall be implemented directly within application code.
+
+### II. Test-First (NON-NEGOTIABLE)
+TDD mandatory: Tests written → User approved → Tests fail → Then implement.
+
+### III. Multi-Language Excellence
+All features MUST support detected programming languages with:
+- Language-specific best practices
+- Framework-aware analysis
+- Idiomatic code suggestions
+
+## Development Standards
+
+### Code Quality
+- All code must pass automated quality gates
+- Code coverage minimum 80%
+- No critical security vulnerabilities
+
+### Documentation
+- All features must be documented
+- API changes require documentation updates
+- User-facing changes require changelog entries
+
+## Governance
+
+### Decision Making
+- Technical decisions by consensus
+- Major changes require design review
+- Breaking changes require stakeholder approval
+
+### Compliance
+- All development must comply with this constitution
+- Constitution can be amended by team consensus
+- Violations must be addressed immediately
+""",
+            'enterprise': """# {{PROJECT_NAME}} Enterprise Constitution
+
+## Core Principles
+
+### I. Security First
+All features MUST implement security best practices.
+Security reviews required for all changes.
+
+### II. Scalability & Performance
+All features MUST be designed for scale.
+Performance benchmarks required.
+
+### III. Compliance & Auditability
+All changes MUST be auditable.
+Compliance with industry standards mandatory.
+
+## Enterprise Standards
+
+### Quality Assurance
+- Automated testing required for all features
+- Performance testing mandatory
+- Security testing required
+
+### Documentation & Training
+- Comprehensive documentation required
+- Training materials for all features
+- Support documentation maintained
+
+## Governance
+
+### Change Management
+- All changes require change request
+- Impact analysis mandatory
+- Rollback plans required
+
+### Compliance Monitoring
+- Regular compliance audits
+- Constitution compliance monitoring
+- Automated policy enforcement
+""",
+            'opensource': """# {{PROJECT_NAME}} Open Source Constitution
+
+## Core Principles
+
+### I. Community First
+All decisions consider community impact.
+Community feedback incorporated in development.
+
+### II. Transparency
+All development processes transparent.
+Decision rationale documented and shared.
+
+### III. Accessibility
+Features accessible to all users.
+Inclusive design principles followed.
+
+## Open Source Standards
+
+### Code Quality
+- Automated testing for all contributions
+- Code review required for all changes
+- Documentation for all public APIs
+
+### Community Engagement
+- Issues responded to within 48 hours
+- Pull requests reviewed within 1 week
+- Community feedback actively sought
+
+## Governance
+
+### Contribution Process
+- Contributor license agreement required
+- Code of conduct enforced
+- Merit-based decision making
+
+### Release Management
+- Regular release schedule maintained
+- Backward compatibility preserved
+- Security updates prioritized
+"""
+        }
         
-        template = Template(
-            metadata=metadata,
-            content=content
-        )
+        template_content = templates.get(template_type, templates['startup'])
         
-        self.register_template(template)
-        return template
+        # Basic variable substitution
+        variables = {
+            'PROJECT_NAME': 'AGOY Project',
+            'current_date': datetime.now().strftime('%Y-%m-%d'),
+            'agoy_version': '3.0.0'
+        }
+        
+        return self._substitute_variables(template_content, variables)

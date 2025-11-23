@@ -487,17 +487,49 @@ class ChangeManager:
         with open(log_file, "a", encoding="utf-8") as f:
             f.write(log_entry.model_dump_json() + "\n")
 
-    def get_change_statistics(self) -> Dict[str, int]:
+    def create_change_proposal(
+        self,
+        title: str,
+        change_type: str,
+        impact: str
+    ) -> str:
         """
-        Get statistics about changes.
-
+        Create a simple change proposal for commands.
+        
+        Args:
+            title: Change title
+            change_type: Type of change
+            impact: Impact level
+            
         Returns:
-            Dictionary with change counts by state
+            Change ID
         """
-        stats = {state.value: 0 for state in ChangeState}
+        import uuid
+        change_id = f"change-{uuid.uuid4().hex[:8]}"
         
-        for change in self.list_changes():
-            stats[change.state.value] += 1
+        # Map string to enum
+        type_map = {
+            'feature': ChangeType.FEATURE,
+            'bugfix': ChangeType.BUGFIX,
+            'refactor': ChangeType.REFACTOR,
+            'architecture': ChangeType.ARCHITECTURE
+        }
         
-        stats["total"] = len(self.list_changes())
-        return stats
+        impact_map = {
+            'low': ImpactLevel.LOW,
+            'medium': ImpactLevel.MEDIUM,
+            'high': ImpactLevel.HIGH,
+            'critical': ImpactLevel.CRITICAL
+        }
+        
+        change = self.create_change(
+            change_id=change_id,
+            title=title,
+            why=f"This change implements a {change_type} improvement to the codebase. The purpose is to enhance functionality and maintain code quality standards. This change addresses specific requirements and follows best practices for software development.",
+            what=f"This change will modify the codebase to implement the requested {change_type} functionality. The implementation will include necessary code changes, tests, and documentation updates to ensure proper integration and maintainability.",
+            change_type=type_map.get(change_type, ChangeType.FEATURE),
+            impact_level=impact_map.get(impact, ImpactLevel.MEDIUM),
+            created_by="CLI User"
+        )
+        
+        return change_id

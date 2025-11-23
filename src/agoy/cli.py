@@ -77,7 +77,18 @@ class AgoyCLI:
             # Show banner
             self._show_banner()
 
-            # Parse arguments
+            # Get arguments
+            if args is None:
+                args = sys.argv[1:]
+
+            # Check if this is a command or bundle generation
+            if args and args[0] in ['constitution', 'change', 'workflow', 'project', 'migrate']:
+                # Use new command system
+                from agoy.commands import AgoyCommandSystem
+                cmd_system = AgoyCommandSystem()
+                return cmd_system.run(args)
+
+            # Parse arguments for bundle generation
             parsed_args = self._parse_args(args)
 
             # Handle --version
