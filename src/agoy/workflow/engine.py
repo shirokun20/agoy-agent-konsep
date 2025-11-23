@@ -268,7 +268,104 @@ class WorkflowEngine:
         
         print(f"💾 Workflow saved to {self.persistence.state_file}")
     
-    def delete_saved_state(self) -> None:
-        """Delete saved workflow state file."""
-        self.persistence.delete()
-        print(f"🗑️  Workflow state deleted")
+    def delete_saved_state(self) -> bool:
+        """
+        Delete saved workflow state from project.
+        
+        Returns:
+            True if state was deleted, False if no state existed
+        """
+        if self.persistence.exists():
+            self.persistence.delete()
+            print(f"🗑️ Workflow state deleted from {self.persistence.state_file}")
+            return True
+        return False
+    
+    def initialize_workflow(self) -> bool:
+        """
+        Initialize workflow (alias for initialize).
+        
+        Returns:
+            True if successful
+        """
+        try:
+            self.initialize()
+            return True
+        except Exception:
+            return False
+    
+    def advance_phase(self) -> bool:
+        """
+        Advance to the next workflow phase.
+        
+        Returns:
+            True if phase was advanced successfully
+        """
+        if not self.workflow:
+            self.load()
+            if not self.workflow:
+                return False
+        
+        try:
+            current_phase = self.workflow.get_current_phase()
+            
+            # Determine next transition based on current phase
+            if current_phase == WorkflowPhase.CONSTITUTION:
+                self.workflow.start_specification()
+            elif current_phase == WorkflowPhase.SPECIFICATION:
+                self.workflow.start_planning()
+            elif current_phase == WorkflowPhase.PLANNING:
+                self.workflow.start_implementation()
+            elif current_phase == WorkflowPhase.IMPLEMENTATION:
+                self.workflow.start_validation()
+            elif current_phase == WorkflowPhase.VALIDATION:
+                self.workflow.complete()
+            else:
+                return False  # Cannot advance from final state
+            
+            # Save the updated workflow
+            self.save()
+            return True
+            
+        except Exception:
+            return False
+    
+    def get_current_phase(self) -> Optional[WorkflowPhase]:
+        """
+        Get current workflow phase.
+        
+        Returns:
+            Current phase or None if no workflow
+        """
+        if not self.workflow:
+            self.load()
+            if not self.workflow:
+                return None
+        return self.workflow.get_current_phase()
+    
+    def get_workflow_status(self) -> Dict[str, Any]:
+        """
+        Get current workflow status.
+        
+        Returns:
+            Dictionary with workflow status information
+            
+        Raises:
+            ValueError: If no workflow is initialized
+        """
+        if not self.workflow:
+            # Try to load existing workflow
+            self.load()
+            if not self.workflow:
+                raise ValueError("No workflow initialized. Run 'workflow init' first.")
+        
+        report = self.workflow.generate_report()
+        
+        return {
+            'current_phase': report.current_phase,
+            'progress': f"{report.overall_progress:.1%}",
+            'started_at': report.started_at.strftime('%Y-%m-%d %H:%M:%S'),
+            'last_updated': report.last_updated.strftime('%Y-%m-%d %H:%M:%S'),
+            'phase_count': len(report.phase_states),
+            'transition_count': len(report.transitions)
+        }

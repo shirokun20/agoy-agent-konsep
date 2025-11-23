@@ -18,6 +18,7 @@ from rich.progress import BarColumn, Progress, SpinnerColumn, TextColumn
 from rich.prompt import Confirm, Prompt
 from rich.table import Table
 
+from agoy import __version__
 from agoy.exceptions import GenerationError, TemplateError, ValidationError
 from agoy.generator import AgoyGenerator, GenerationStats, get_acknowledgment
 
@@ -30,7 +31,7 @@ class AgoyCLI:
     AGOY Agent documentation bundles.
     """
 
-    VERSION = "3.0.0-alpha.1"
+    VERSION = __version__  # Import from agoy.__init__ for single source of truth
 
     # Language options: code -> (name, emoji_name, acknowledgment)
     LANGUAGE_OPTIONS = {
@@ -76,7 +77,18 @@ class AgoyCLI:
             # Show banner
             self._show_banner()
 
-            # Parse arguments
+            # Get arguments
+            if args is None:
+                args = sys.argv[1:]
+
+            # Check if this is a command or bundle generation
+            if args and args[0] in ['constitution', 'change', 'workflow', 'project', 'migrate']:
+                # Use new command system
+                from agoy.commands import AgoyCommandSystem
+                cmd_system = AgoyCommandSystem()
+                return cmd_system.run(args)
+
+            # Parse arguments for bundle generation
             parsed_args = self._parse_args(args)
 
             # Handle --version

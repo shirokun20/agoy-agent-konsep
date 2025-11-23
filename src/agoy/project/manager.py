@@ -5,6 +5,7 @@ This module manages project context lifecycle including creation,
 loading, saving, and updating project metadata and structure.
 """
 
+import re
 import yaml
 from datetime import datetime
 from pathlib import Path
@@ -40,6 +41,45 @@ class ProjectManager:
         self.project_file = self.project_root / "agoy-project.md"
         self.context_yaml = self.project_root / ".agoy" / "project-context.yaml"
     
+    def _sanitize_project_name(self, name: str) -> str:
+        """
+        Sanitize project name to prevent injection attacks.
+        
+        Args:
+            name: Raw project name
+            
+        Returns:
+            Sanitized project name
+            
+        Raises:
+            ValueError: If name contains dangerous characters
+        """
+        if not name or not name.strip():
+            raise ValueError("Project name cannot be empty")
+        
+        # Check for dangerous characters
+        dangerous_chars = [';', '|', '`', '$', '\x00', '<', '>', '&']
+        for char in dangerous_chars:
+            if char in name:
+                raise ValueError(f"Project name contains dangerous character: {char}")
+        
+        # Check for path traversal attempts
+        if '..' in name or '/' in name or '\\' in name:
+            raise ValueError("Project name cannot contain path separators or parent directory references")
+        
+        # Sanitize: keep only alphanumeric, spaces, hyphens, underscores
+        sanitized = re.sub(r'[^a-zA-Z0-9\s\-_]', '', name)
+        
+        # Trim whitespace and limit length
+        sanitized = sanitized.strip()
+        if len(sanitized) > 50:
+            sanitized = sanitized[:50].strip()
+        
+        if not sanitized:
+            raise ValueError("Project name contains only invalid characters")
+        
+        return sanitized
+    
     def initialize_project(
         self,
         project_name: str,
@@ -67,9 +107,12 @@ class ProjectManager:
             GenerationError: If project initialization fails
         """
         try:
+            # Sanitize project name
+            sanitized_name = self._sanitize_project_name(project_name)
+            
             # Create project metadata
             metadata = ProjectMetadata(
-                project_name=project_name,
+                project_name=sanitized_name,
                 project_type=project_type,
                 description=description,
                 goals=kwargs.get('goals', []),

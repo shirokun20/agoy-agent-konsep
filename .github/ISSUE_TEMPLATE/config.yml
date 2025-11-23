@@ -1,0 +1,21 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📚 Documentation
+    url: https://github.com/shirokun20/agoy-agent-konsep/blob/main/README.md
+    about: Browse the comprehensive AGOY Agent documentation
+  
+  - name: 💬 Discussions
+    url: https://github.com/shirokun20/agoy-agent-konsep/discussions
+    about: Ask questions and discuss ideas with the community
+  
+  - name: 🎓 Beta Testing Guide
+    url: https://github.com/shirokun20/agoy-agent-konsep/blob/main/docs/guides/BETA-TESTING-GUIDE.md
+    about: Complete guide for beta testers
+  
+  - name: ❓ FAQ
+    url: https://github.com/shirokun20/agoy-agent-konsep/blob/main/docs/guides/BETA-FAQ.md
+    about: Frequently asked questions about AGOY Agent
+  
+  - name: 🔒 Security Issues
+    url: https://github.com/shirokun20/agoy-agent-konsep/security/advisories/new
+    about: Report security vulnerabilities privately

@@ -1,9 +1,11 @@
 # 🎯 AGOY Command System
 
-**Version:** 2.3.0  
+**Version:** 3.0.0-beta  
 **Purpose:** Language-agnostic command structure for universal AI assistant
 
 > **📌 Design Note:** This documentation includes examples from multiple programming languages to demonstrate command versatility across different tech stacks. When generating user bundles, only selected language adapters are customized for specific projects.
+
+> **🆕 Phase 3 Update:** Added Constitutional Framework, Change Management, Workflow Control, Quality Assurance, Analytics & Reporting, and Project Management commands.
 
 ---
 
@@ -16,20 +18,161 @@
 
 **Components:**
 - `agoy` - Command prefix (namespace identifier)
-- `category` - Command group (analisis, ask, spec, generate, refactor)
+- `category` - Command group (constitution, change, workflow, quality, analytics, etc.)
 - `action` - Specific operation within category
 - `parameters` - Optional flags with values
 
 **Example:**
 ```bash
 /agoy.analisis.code --files="src/**/*.py" --depth=deep
+/agoy.constitution.create --source="interactive" --review=yes
 ```
 
 ---
 
 ## 🗂️ Command Categories
 
-### 1. **analisis** - Code & Architecture Analysis
+### Phase 3 Categories (v3.x)
+
+### 1. **constitution** - Constitutional Framework
+Project constitution and governance management.
+
+**Actions:**
+- `create` - Create new project constitution
+- `validate` - Validate project compliance
+- `update` - Update constitution principles
+- `report` - Generate compliance report
+- `history` - View constitution change history
+- `compare` - Compare constitution versions
+- `export` - Export constitution document
+
+**Quick Examples:**
+```bash
+/agoy.constitution.create --source=interactive --review=yes
+/agoy.constitution.validate --strict --report
+/agoy.constitution.export --format=pdf --output=constitution.pdf
+```
+
+---
+
+### 2. **change** - Change Management
+Track and manage project changes.
+
+**Actions:**
+- `track` - Track code change patterns
+- `submit` - Submit change for review
+- `review` - Review pending changes
+- `approve` - Approve change request
+- `reject` - Reject change request
+- `history` - View change history
+- `rollback` - Rollback to previous version
+
+**Quick Examples:**
+```bash
+/agoy.change.track --files="src/**" --period=7
+/agoy.change.submit --type=feature --scope=authentication
+/agoy.change.approve --id=CR-123 --reviewer="lead-dev"
+```
+
+---
+
+### 3. **workflow** - Workflow Control
+Manage development workflow phases.
+
+**Actions:**
+- `start` - Start new workflow phase
+- `transition` - Move to next phase
+- `status` - Show workflow status
+- `validate` - Validate phase requirements
+- `dashboard` - Show workflow dashboard
+
+**Quick Examples:**
+```bash
+/agoy.workflow.start --phase=constitution
+/agoy.workflow.transition --from=design --to=implementation
+/agoy.workflow.dashboard --view=detailed
+```
+
+---
+
+### 4. **quality** - Quality Assurance
+Quality validation and metrics.
+
+**Actions:**
+- `validate` - Run quality validation
+- `gates` - Check quality gates
+- `metrics` - Display quality metrics
+- `test` - Run automated tests
+- `report` - Generate quality report
+
+**Quick Examples:**
+```bash
+/agoy.quality.validate --scope=comprehensive --fix
+/agoy.quality.gates --phase=implementation --status
+/agoy.quality.metrics --view=trends --period=7
+```
+
+---
+
+### 5. **analytics** - Analytics & Reporting
+Project analytics and insights.
+
+**Actions:**
+- `dashboard` - Display analytics dashboard
+- `metrics` - Display detailed metrics
+- `trends` - Analyze trends and patterns
+- `report` - Generate analytics report
+- `compare` - Compare metrics across versions
+
+**Quick Examples:**
+```bash
+/agoy.analytics.dashboard --view=overview
+/agoy.analytics.trends --metric=quality --forecast=14
+/agoy.analytics.compare --baseline=v2.0.0 --target=v3.0.0
+```
+
+---
+
+### 6. **project** - Project Management
+Project-level operations and reporting.
+
+**Actions:**
+- `status` - Show project status
+- `summary` - Generate project summary
+- `plan` - Create project plan
+- `archive` - Archive project phase
+
+**Quick Examples:**
+```bash
+/agoy.project.status --detailed
+/agoy.project.summary --period=sprint
+/agoy.project.archive --phase=implementation
+```
+
+---
+
+### 7. **migrate** - Migration Tools (v2→v3)
+Migration between AGOY versions.
+
+**Actions:**
+- `check` - Check migration compatibility
+- `plan` - Generate migration plan
+- `execute` - Execute migration
+- `verify` - Verify migration results
+- `rollback` - Rollback migration
+
+**Quick Examples:**
+```bash
+/agoy.migrate.check --from=v2.3.0 --to=v3.0.0
+/agoy.migrate.execute --backup --dry-run
+/agoy.migrate.verify --full
+```
+
+---
+
+### Phase 2 Categories (v2.x - Still Supported)
+
+### 8. **analisis** - Code & Architecture Analysis
 Deep technical analysis commands for various aspects.
 
 **Actions:**
@@ -48,7 +191,7 @@ Deep technical analysis commands for various aspects.
 
 ---
 
-### 2. **ask** - Interactive Questions & Recommendations
+### 9. **ask** - Interactive Questions & Recommendations
 Query commands for clarifications and recommendations.
 
 **Actions:**
@@ -65,7 +208,7 @@ Query commands for clarifications and recommendations.
 
 ---
 
-### 3. **spec** - Specification Management
+### 10. **spec** - Specification Management
 Spec-driven development commands.
 
 **Actions:**
@@ -82,7 +225,7 @@ Spec-driven development commands.
 
 ---
 
-### 4. **generate** - Code Generation
+### 11. **generate** - Code Generation
 Generate boilerplate, tests, and documentation.
 
 **Actions:**
@@ -99,7 +242,7 @@ Generate boilerplate, tests, and documentation.
 
 ---
 
-### 5. **refactor** - Code Improvement
+### 12. **refactor** - Code Improvement
 Identify and suggest refactoring opportunities.
 
 **Actions:**
@@ -177,6 +320,7 @@ Output format.
 --format=markdown  # Markdown report [default]
 --format=json      # JSON structured data
 --format=html      # HTML report
+--format=pdf       # PDF report (Phase 3)
 ```
 
 ---
@@ -193,7 +337,158 @@ Response language for reports.
 
 ---
 
+### Phase 3 Parameters
+
+#### `--scope`
+Command execution scope.
+
+```bash
+--scope=quick          # Quick validation
+--scope=standard       # Standard execution [default]
+--scope=comprehensive  # Full comprehensive execution
+```
+
+#### `--strict`
+Enable strict mode for validation commands.
+
+```bash
+--strict              # Enable strict validation
+--strict=false        # Disable strict mode
+```
+
+#### `--period`
+Time period for analytics and trends.
+
+```bash
+--period=7            # Last 7 days
+--period=30           # Last 30 days [default]
+--period=90           # Last 90 days
+```
+
+#### `--phase`
+Workflow phase specification.
+
+```bash
+--phase=constitution
+--phase=implementation
+--phase=testing
+```
+
+---
+
 ## 🎯 Command-Specific Parameters
+
+### Constitutional Commands
+
+#### `/agoy.constitution.create`
+```bash
+--source         # interactive | file | template
+--template       # Template name for quick start
+--review         # yes | no (review before save)
+--format         # markdown | yaml | json
+```
+
+#### `/agoy.constitution.validate`
+```bash
+--strict         # yes | no (strict validation)
+--fix            # yes | no (auto-fix violations)
+--report         # yes | no (generate report)
+```
+
+---
+
+### Change Management Commands
+
+#### `/agoy.change.track`
+```bash
+--files          # Target files (required)
+--period         # Days to analyze (default: 7)
+--detailed       # yes | no (show details)
+```
+
+#### `/agoy.change.submit`
+```bash
+--type           # feature | bugfix | refactor | docs
+--scope          # Affected scope/module
+--description    # Change description
+--impact         # low | medium | high
+```
+
+---
+
+### Workflow Commands
+
+#### `/agoy.workflow.start`
+```bash
+--phase          # Phase name (constitution | design | etc)
+--force          # yes | no (force phase start)
+```
+
+#### `/agoy.workflow.dashboard`
+```bash
+--view           # summary | detailed | compact
+--refresh        # Auto-refresh interval (seconds)
+```
+
+---
+
+### Quality Commands
+
+#### `/agoy.quality.validate`
+```bash
+--scope          # quick | standard | comprehensive
+--fix            # yes | no (auto-fix issues)
+--report         # yes | no (generate report)
+--threshold      # Minimum quality threshold (%)
+```
+
+#### `/agoy.quality.test`
+```bash
+--type           # unit | integration | e2e | all
+--coverage       # yes | no (generate coverage)
+--fail-fast      # yes | no (stop on first failure)
+--parallel       # yes | no (parallel execution)
+```
+
+---
+
+### Analytics Commands
+
+#### `/agoy.analytics.dashboard`
+```bash
+--view           # overview | development | quality | team | custom
+--period         # Time period in days
+--refresh        # Refresh rate (seconds)
+--export         # Export format (png | pdf | html)
+```
+
+#### `/agoy.analytics.trends`
+```bash
+--metric         # Metric to analyze
+--period         # Analysis period (days)
+--forecast       # Forecast future values (days)
+--compare        # Compare with baseline (date/tag)
+```
+
+---
+
+### Migration Commands
+
+#### `/agoy.migrate.check`
+```bash
+--from           # Source version (e.g., v2.3.0)
+--to             # Target version (e.g., v3.0.0)
+--detailed       # yes | no (detailed check)
+```
+
+#### `/agoy.migrate.execute`
+```bash
+--backup         # yes | no (create backup)
+--dry-run        # yes | no (simulation mode)
+--auto-fix       # yes | no (auto-fix issues)
+```
+
+---
 
 ### Analysis Commands
 
@@ -263,7 +558,58 @@ Response language for reports.
 
 ## 💡 Practical Examples
 
-### Example 1: Comprehensive Code Review
+### Example 1: Phase 3 Workflow
+```bash
+# Create constitution
+/agoy.constitution.create --source=interactive --review=yes
+
+# Start development workflow
+/agoy.workflow.start --phase=constitution
+
+# Validate quality
+/agoy.quality.validate --scope=comprehensive
+
+# Check workflow dashboard
+/agoy.workflow.dashboard --view=detailed
+```
+
+---
+
+### Example 2: Quality & Analytics
+```bash
+# Run quality validation
+/agoy.quality.validate --scope=comprehensive --fix
+
+# Check quality gates
+/agoy.quality.gates --status
+
+# View analytics dashboard
+/agoy.analytics.dashboard --view=quality --period=30
+
+# Analyze trends
+/agoy.analytics.trends --metric=quality --forecast=14
+```
+
+---
+
+### Example 3: Migration from v2 to v3
+```bash
+# Check migration compatibility
+/agoy.migrate.check --from=v2.3.0 --to=v3.0.0
+
+# Generate migration plan
+/agoy.migrate.plan --detailed
+
+# Execute with backup
+/agoy.migrate.execute --backup --dry-run
+
+# Verify migration
+/agoy.migrate.verify --full
+```
+
+---
+
+### Example 4: Comprehensive Code Review (v2 commands)
 ```bash
 # Quick scan
 /agoy.analisis.code --files="src/**" --depth=quick
@@ -274,7 +620,7 @@ Response language for reports.
 
 ---
 
-### Example 2: Feature Development Workflow
+### Example 5: Feature Development Workflow
 ```bash
 # Create spec
 /agoy.spec.create --feature="Payment Gateway" --type=full
@@ -292,32 +638,46 @@ Response language for reports.
 
 ### ✅ DO
 
-1. **Be Specific with Patterns**
+1. **Use Workflow Phases (v3)**
+   ```bash
+   ✅ /agoy.workflow.start --phase=constitution
+   ✅ /agoy.quality.gates --status
+   ```
+
+2. **Be Specific with Patterns**
    ```bash
    ✅ /agoy.analisis.code --files="src/auth/**/*.ts"
    ❌ /agoy.analisis.code
    ```
 
-2. **Use Appropriate Depth**
+3. **Use Appropriate Depth**
    ```bash
    ✅ Quick first, then deep on problems
    ❌ Always deep (wastes time)
    ```
 
-3. **Combine Focus Areas**
+4. **Combine Focus Areas**
    ```bash
    ✅ --focus=security,performance
    ❌ Multiple separate commands
+   ```
+
+5. **Track Changes (v3)**
+   ```bash
+   ✅ /agoy.change.track --period=7
+   ✅ /agoy.change.submit --type=feature
    ```
 
 ---
 
 ### ❌ DON'T
 
-1. **Don't Overuse Deep Analysis** - Reserve for critical code
-2. **Don't Ignore Context** - Use `--context` for better results
-3. **Don't Skip Parameters** - Parameters guide analysis focus
-4. **Don't Mix Languages** - Analyze separately
+1. **Don't Skip Constitutional Setup** - Start with `/agoy.constitution.create`
+2. **Don't Overuse Deep Analysis** - Reserve for critical code
+3. **Don't Ignore Context** - Use `--context` for better results
+4. **Don't Skip Parameters** - Parameters guide analysis focus
+5. **Don't Mix Languages** - Analyze separately
+6. **Don't Skip Quality Gates** - Validate before transitioning phases
 
 ---
 
@@ -332,6 +692,35 @@ Response language for reports.
 ### Custom Parameters
 ```bash
 /agoy.analisis.code --custom-rules="company-standards.yaml"
+/agoy.quality.validate --custom-threshold=85
+```
+
+---
+
+## 🔄 Version Compatibility
+
+### v3.x Features (Phase 3)
+- Constitutional Framework
+- Change Management
+- Workflow Control
+- Quality Gates
+- Advanced Analytics
+- Migration Tools
+
+### v2.x Commands (Still Supported)
+- All analysis commands (`analisis.*`)
+- Ask commands (`ask.*`)
+- Spec commands (`spec.*`)
+- Generate commands (`generate.*`)
+- Refactor commands (`refactor.*`)
+
+### Backward Compatibility
+```bash
+# v2 command still works in v3
+/agoy.analisis.code --files="src/**"
+
+# v3 command with compatibility mode
+/agoy.quality.validate --compat-mode=v2
 ```
 
 ---
@@ -358,12 +747,18 @@ See `response-protocol.md` for detailed specifications.
 - **Language Detection:** `language-detection.md` - Auto-detection system
 - **AI Tool Compatibility:** `ai-tool-compatibility.md` - Integration guides
 - **Language Adapters:** `../languages/*.md` - Language-specific guides
+- **Phase 3 Guides:**
+  - `../docs/guides/PHASE3-CONSTITUTION.md` - Constitutional Framework
+  - `../docs/guides/PHASE3-WORKFLOW.md` - Workflow Management
+  - `../docs/guides/PHASE3-QUALITY.md` - Quality Assurance
+  - `../docs/guides/MIGRATION-V2-TO-V3.md` - Migration Guide
 
 ---
 
-**Last Updated:** October 30, 2025  
-**Version:** 2.3.0  
+**Last Updated:** November 11, 2025  
+**Version:** 3.0.0-beta  
 **Status:** ✅ Production Ready
 
 ---
+
 

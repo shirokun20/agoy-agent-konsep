@@ -400,6 +400,66 @@ class ConstitutionalEngine:
             ),
         ]
 
+    def get_language_best_practices(self, language: str) -> List[str]:
+        """
+        Get language-specific best practices from constitution.
+        
+        Args:
+            language: Programming language
+            
+        Returns:
+            List of best practices
+        """
+        if not self.constitution:
+            return []
+            
+        # Basic language-specific practices
+        practices = {
+            'python': [
+                'Use type hints for better code clarity',
+                'Follow PEP 8 style guidelines',
+                'Write comprehensive docstrings',
+                'Use virtual environments',
+                'Implement proper error handling'
+            ],
+            'javascript': [
+                'Use ESLint for code quality',
+                'Implement proper async/await patterns',
+                'Use TypeScript for large projects',
+                'Follow Airbnb style guide',
+                'Implement proper error boundaries'
+            ],
+            'typescript': [
+                'Use strict type checking',
+                'Implement proper interfaces',
+                'Use utility types effectively',
+                'Follow Angular style guide',
+                'Implement proper generics'
+            ],
+            'java': [
+                'Follow Spring Boot best practices',
+                'Use proper exception handling',
+                'Implement comprehensive logging',
+                'Use dependency injection',
+                'Follow SOLID principles'
+            ],
+            'go': [
+                'Follow effective Go guidelines',
+                'Use proper error handling',
+                'Implement comprehensive testing',
+                'Use goroutines appropriately',
+                'Follow Go naming conventions'
+            ]
+        }
+        
+        return practices.get(language.lower(), [
+            'Follow language-specific best practices',
+            'Implement proper error handling',
+            'Write comprehensive tests',
+            'Use appropriate design patterns',
+            'Maintain code documentation'
+        ])
+
     def _get_governance_description(self, governance: GovernanceModel) -> str:
         """Get description for governance model"""
         descriptions = {
